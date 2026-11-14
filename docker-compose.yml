@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  studentshield:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: studentshield-app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - JAVA_OPTS=-Xmx512m -Xms256m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

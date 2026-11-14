@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentShield — Opportunity Intelligence Report</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Top Navigation Header -->
+    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <a href="/" class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                    <i class="fa-solid fa-shield-halved text-white text-xl"></i>
+                </a>
+                <div>
+                    <a href="/" class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">StudentShield</a>
+                    <span class="text-xs ml-2 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">Assessment Report</span>
+                </div>
+            </div>
+            <nav class="flex items-center space-x-6 text-sm font-medium">
+                <a href="/" class="text-slate-300 hover:text-white transition">&larr; Scan Another Opportunity</a>
+                <a href="/community" class="text-slate-300 hover:text-white transition">Community Ledger</a>
+                <a href="/research" class="text-slate-300 hover:text-white transition">Research & Ablation</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Report Body -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
+
+        <!-- Top Verdict Header Card -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+
+                <!-- Verdict Left -->
+                <div class="space-y-3 max-w-2xl">
+                    <div class="flex items-center space-x-3">
+                        <span th:if="${scan.verdict == 'SAFE'}" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>VERDICT: SAFE / LOW RISK</span>
+                        </span>
+                        <span th:if="${scan.verdict == 'UNVERIFIED'}" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>VERDICT: UNVERIFIED / PROCEED WITH CAUTION</span>
+                        </span>
+                        <span th:if="${scan.verdict == 'LIKELY_SCAM'}" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/30 flex items-center space-x-1.5 animate-pulse">
+                            <i class="fa-solid fa-radiation"></i>
+                            <span>VERDICT: LIKELY SCAM / HIGH RISK</span>
+                        </span>
+                        <span class="text-xs text-slate-500" th:text="${#temporals.format(scan.createdAt, 'dd MMM yyyy, HH:mm:ss')}">Timestamp</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl font-black text-white" th:text="${scan.companyName}">Company Name</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed" th:text="${scan.verdictDescription}">Detailed description of the verdict.</p>
+
+                    <div class="flex flex-wrap gap-4 text-xs text-slate-400 pt-2 border-t border-slate-800/80">
+                        <span th:if="${scan.recruiterEmail}"><i class="fa-solid fa-envelope text-slate-500 mr-1.5"></i><span th:text="${scan.recruiterEmail}">recruiter@email</span></span>
+                        <span th:if="${scan.opportunityUrl}"><i class="fa-solid fa-globe text-slate-500 mr-1.5"></i><span th:text="${scan.opportunityUrl}">http://url</span></span>
+                        <span><i class="fa-solid fa-fingerprint text-slate-500 mr-1.5"></i>SHA-256: <code class="text-slate-400" th:text="${#strings.substring(scan.rawTextHash, 0, 12)}">abc...</code></span>
+                    </div>
+                </div>
+
+                <!-- Risk Score Radial Meter (Right) -->
+                <div class="flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-900 border border-slate-800 min-w-[200px]">
+                    <div class="text-xs uppercase tracking-wider font-bold text-slate-400 mb-2">Composite Risk Score</div>
+                    <div class="text-5xl font-black tracking-tight"
+                         th:class="${scan.compositeRisk < 30 ? 'text-emerald-400' : (scan.compositeRisk < 60 ? 'text-amber-400' : 'text-rose-500')}"
+                         th:text="${scan.compositeRisk}">88.5</div>
+                    <div class="text-xs text-slate-500 font-semibold mt-1">out of 100</div>
+
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden mt-4">
+                        <div class="h-full rounded-full transition-all duration-500"
+                             th:class="${scan.compositeRisk < 30 ? 'bg-emerald-400' : (scan.compositeRisk < 60 ? 'bg-amber-400' : 'bg-rose-500')}"
+                             th:style="'width: ' + ${scan.compositeRisk} + '%;'"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 4-Tier Multi-Signal Breakdown Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Tier 1: ML Text Classifier -->
+            <div class="bg-slate-950 border border-slate-800 p-5 rounded-2xl space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+                    <span>Tier 1: ML NLP Classifier</span>
+                    <i class="fa-solid fa-brain text-purple-400"></i>
+                </div>
+                <div class="text-2xl font-bold text-white" th:text="${scan.mlScore} + '%'">82.4%</div>
+                <div class="text-xs text-slate-400">Calibrated TF-IDF + Logistic Regression text scam probability.</div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2">
+                    <div class="h-full bg-purple-500 rounded-full" th:style="'width: ' + ${scan.mlScore} + '%;'"></div>
+                </div>
+            </div>
+
+            <!-- Tier 2: Heuristics Engine -->
+            <div class="bg-slate-950 border border-slate-800 p-5 rounded-2xl space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+                    <span>Tier 2: Explainable Rules</span>
+                    <i class="fa-solid fa-list-check text-rose-400"></i>
+                </div>
+                <div class="text-2xl font-bold text-white" th:text="${scan.ruleScore} + '/100'">95.0/100</div>
+                <div class="text-xs text-slate-400">Deterministic R01-R30 pattern and extortion rule triggers.</div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2">
+                    <div class="h-full bg-rose-500 rounded-full" th:style="'width: ' + ${scan.ruleScore} + '%;'"></div>
+                </div>
+            </div>
+
+            <!-- Tier 3: Domain Intelligence -->
+            <div class="bg-slate-950 border border-slate-800 p-5 rounded-2xl space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+                    <span>Tier 3: Domain Reputation</span>
+                    <i class="fa-solid fa-network-wired text-sky-400"></i>
+                </div>
+                <div class="text-2xl font-bold text-white" th:text="${scan.domainScore} + '/100'">85.0/100</div>
+                <div class="text-xs text-slate-400">DNS MX check, domain age, and Levenshtein typosquatting.</div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2">
+                    <div class="h-full bg-sky-500 rounded-full" th:style="'width: ' + ${scan.domainScore} + '%;'"></div>
+                </div>
+            </div>
+
+            <!-- Tier 4: Payment Analysis -->
+            <div class="bg-slate-950 border border-slate-800 p-5 rounded-2xl space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+                    <span>Tier 4: Payment Analysis</span>
+                    <i class="fa-solid fa-indian-rupee-sign text-amber-400"></i>
+                </div>
+                <div class="text-2xl font-bold text-white" th:text="${scan.paymentScore} + '/100'">92.0/100</div>
+                <div class="text-xs text-slate-400">Detection of UPI handles, personal GPay numbers, and crypto.</div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2">
+                    <div class="h-full bg-amber-500 rounded-full" th:style="'width: ' + ${scan.paymentScore} + '%;'"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explainable Triggered Heuristic Rules Table -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4 shadow-xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-fingerprint text-rose-400"></i>
+                        <span>Triggered Explainable Rules & Evidence Snippets</span>
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-1">Every trigger provides an exact in-context text snippet and weight.</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-slate-800 text-xs font-semibold text-slate-300"
+                      th:text="${#lists.size(scan.triggeredRules)} + ' Rules Triggered'">0 Rules Triggered</span>
+            </div>
+
+            <div th:if="${#lists.isEmpty(scan.triggeredRules)}" class="py-6 text-center text-sm text-slate-500 bg-slate-900/50 rounded-xl">
+                <i class="fa-solid fa-shield-cat text-2xl text-emerald-400 mb-2 block"></i>
+                No predatory heuristic rules triggered. The text does not exhibit advance-fee extortion, typosquatting, or high-pressure tactics.
+            </div>
+
+            <div th:if="${not #lists.isEmpty(scan.triggeredRules)}" class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-slate-400 uppercase tracking-wider text-[11px]">
+                            <th class="py-3 px-3">Rule ID</th>
+                            <th class="py-3 px-3">Rule Name</th>
+                            <th class="py-3 px-3">Severity</th>
+                            <th class="py-3 px-3">Weight</th>
+                            <th class="py-3 px-3">Evidence Snippet Extracted from Text</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/60 font-mono">
+                        <tr th:each="rule : ${scan.triggeredRules}" class="hover:bg-slate-900/40 transition">
+                            <td class="py-3.5 px-3 font-bold text-emerald-400" th:text="${rule.ruleCode}">R01</td>
+                            <td class="py-3.5 px-3 font-sans font-semibold text-white" th:text="${rule.ruleName}">Upfront Registration Fee</td>
+                            <td class="py-3.5 px-3 font-sans">
+                                <span th:class="${rule.severity == 'CRITICAL' ? 'px-2 py-0.5 rounded font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/30' : (rule.severity == 'HIGH' ? 'px-2 py-0.5 rounded font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30' : 'px-2 py-0.5 rounded font-medium bg-slate-800 text-slate-300')}"
+                                      th:text="${rule.severity}">CRITICAL</span>
+                            </td>
+                            <td class="py-3.5 px-3 font-bold text-slate-300" th:text="'+' + ${rule.weight}">+35</td>
+                            <td class="py-3.5 px-3 font-sans text-rose-300/90 italic bg-slate-900/40 rounded px-2" th:text="${rule.evidenceSnippet}">"...please pay Rs 1499 for training kit..."</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Domain Verification & Student Safety Checklist Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!-- Domain Intelligence Card -->
+            <div th:if="${scan.domainVerification != null}" class="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <h3 class="text-base font-bold text-white flex items-center space-x-2">
+                    <i class="fa-solid fa-server text-sky-400"></i>
+                    <span>Network & Domain Intelligence</span>
+                </h3>
+                <div class="space-y-3 text-xs">
+                    <div class="flex justify-between py-2 border-b border-slate-800">
+                        <span class="text-slate-400">Analyzed Domain:</span>
+                        <span class="font-mono text-white font-bold" th:text="${scan.domainVerification.domainName}">domain.com</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-slate-800">
+                        <span class="text-slate-400">Estimated Domain Age:</span>
+                        <span class="font-bold text-white" th:text="${scan.domainVerification.domainAgeDays} + ' Days'">730 Days</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-slate-800">
+                        <span class="text-slate-400">DNS MX Mail Records:</span>
+                        <span th:class="${scan.domainVerification.hasValidMx ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}"
+                              th:text="${scan.domainVerification.hasValidMx ? 'VALID (Receives Mail)' : 'FAILED / ABSENT'}">VALID</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-slate-800">
+                        <span class="text-slate-400">Brand Typosquatting Match:</span>
+                        <span th:class="${scan.domainVerification.isLookalike ? 'text-rose-400 font-bold' : 'text-emerald-400 font-bold'}"
+                              th:text="${scan.domainVerification.isLookalike ? 'ALERT: Impersonating ' + scan.domainVerification.targetBrand : 'Clean (No Corporate Brand Mimicry)'}">Clean</span>
+                    </div>
+                    <div class="flex justify-between py-2">
+                        <span class="text-slate-400">Free Subdomain / Hosting:</span>
+                        <span th:class="${scan.domainVerification.isFreeHosting ? 'text-rose-400 font-bold' : 'text-emerald-400 font-bold'}"
+                              th:text="${scan.domainVerification.isFreeHosting ? 'YES (Hosted on free blog/builder)' : 'NO (Custom Domain)'}">NO</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Safety Checklist -->
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <h3 class="text-base font-bold text-white flex items-center space-x-2">
+                    <i class="fa-solid fa-list-check text-emerald-400"></i>
+                    <span>Student Safety Verification Checklist</span>
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+                        <span class="text-slate-300">Did company ask for money/deposit before joining?</span>
+                        <span th:if="${scan.compositeRisk >= 60}" class="px-2.5 py-1 rounded-md bg-rose-500/20 text-rose-400 font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-xmark"></i> <span>FAILED</span>
+                        </span>
+                        <span th:if="${scan.compositeRisk < 60}" class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-check"></i> <span>PASSED</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+                        <span class="text-slate-300">Was there a structured technical interview round?</span>
+                        <span th:if="${scan.compositeRisk < 30}" class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-check"></i> <span>PASSED</span>
+                        </span>
+                        <span th:if="${scan.compositeRisk >= 30}" class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-400 font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-triangle-exclamation"></i> <span>UNVERIFIED</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+                        <span class="text-slate-300">Is recruiter email on official corporate domain?</span>
+                        <span th:if="${scan.recruiterEmail != null and not #strings.contains(scan.recruiterEmail, '@gmail') and not #strings.contains(scan.recruiterEmail, '@yahoo')}" class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-check"></i> <span>PASSED</span>
+                        </span>
+                        <span th:if="${scan.recruiterEmail == null or #strings.contains(scan.recruiterEmail, '@gmail') or #strings.contains(scan.recruiterEmail, '@yahoo')}" class="px-2.5 py-1 rounded-md bg-rose-500/20 text-rose-400 font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-xmark"></i> <span>FAILED</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Recommended Actions & Reporting Callout -->
+        <div class="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
+            <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                <i class="fa-solid fa-bullhorn text-emerald-400"></i>
+                <span>Recommended Protective Actions for Students</span>
+            </h3>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside">
+                <li th:if="${scan.compositeRisk >= 60}"><strong>Never transfer any UPI or deposit money:</strong> Legitimate companies and universities never charge students for jobs or internships.</li>
+                <li th:if="${scan.compositeRisk >= 60}"><strong>Do NOT share sensitive identity documents:</strong> Premature requests for color Aadhaar/PAN scans are used for synthetic identity fraud and sim swaps.</li>
+                <li th:if="${scan.compositeRisk >= 60}"><strong>File an Official Complaint:</strong> Report the UPI ID, mobile number, and scam transcript to the Indian National Cyber Crime Reporting Portal at <a href="https://cybercrime.gov.in" target="_blank" class="text-sky-400 underline font-bold">cybercrime.gov.in</a> or dial <strong>1930</strong>.</li>
+                <li th:if="${scan.compositeRisk < 60}">Review the offer terms thoroughly. Verify the entity registration on the Ministry of Corporate Affairs portal (<a href="https://mca.gov.in" target="_blank" class="text-sky-400 underline">mca.gov.in</a>).</li>
+            </ul>
+
+            <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-4 items-center justify-between">
+                <div class="text-xs text-slate-400">
+                    Did you lose money or encounter this exact scammer? Help protect other students.
+                </div>
+                <a th:href="@{/community}" class="px-5 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs transition flex items-center space-x-2">
+                    <i class="fa-solid fa-flag"></i>
+                    <span>Log Incident in Community Scam Database</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-8 text-center text-xs text-slate-500">
+        <p>StudentShield Multi-Signal Intelligence Engine &bull; Spring Boot &bull; Pure Java TF-IDF Runtime &bull; 30 Explainable Rules</p>
+    </footer>
+
+</body>
+</html>

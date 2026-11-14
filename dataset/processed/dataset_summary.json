@@ -1,0 +1,15 @@
+{
+  "dataset_name": "StudentShield-India-2000",
+  "total_samples": 2000,
+  "class_0_genuine": 1000,
+  "class_1_fraudulent": 1000,
+  "train_set_size": 1600,
+  "test_holdout_size": 400,
+  "threat_archetypes": {
+    "ADVANCE_FEE_EXTORTION": 200,
+    "TASK_BASED_PONZI": 200,
+    "BRAND_IMPERSONATION": 200,
+    "PII_HARVESTING": 200,
+    "CERTIFICATE_MILL": 200
+  }
+}
