@@ -1,4 +1,10 @@
-# Production Dockerfile for StudentShield
+# Multi-stage Production Dockerfile for StudentShield (Render / Cloud ready)
+FROM maven:3.9.6-eclipse-temurin-17-alpine AS build
+WORKDIR /build
+COPY pom.xml .
+COPY src ./src
+RUN mvn clean package -DskipTests -q
+
 FROM eclipse-temurin:17-jre-alpine
 
 LABEL maintainer="StudentShield Engineering Team"
@@ -6,8 +12,8 @@ LABEL description="Multi-Signal Opportunity Intelligence System for Fraudulent I
 
 WORKDIR /app
 
-# Copy executable jar
-COPY target/studentshield-1.0.0-SNAPSHOT.jar /app/studentshield.jar
+# Copy built executable jar from build stage
+COPY --from=build /build/target/studentshield-1.0.0-SNAPSHOT.jar /app/studentshield.jar
 
 # Configure non-root user for security
 RUN addgroup -S studentshield && adduser -S studentshield -G studentshield
@@ -15,4 +21,4 @@ USER studentshield
 
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app/studentshield.jar"]
+ENTRYPOINT ["sh", "-c", "java -Djava.security.egd=file:/dev/./urandom -Dserver.port=${PORT:-8080} -jar /app/studentshield.jar"]

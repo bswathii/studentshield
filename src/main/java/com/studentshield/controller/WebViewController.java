@@ -50,6 +50,15 @@ public class WebViewController {
         }
 
         ScanResponse response = assessmentService.assessOpportunity(scanRequest, clientIp);
+
+        // If input was insufficient, show inline error on home page instead of redirect
+        if ("INSUFFICIENT_DATA".equals(response.getVerdict())) {
+            model.addAttribute("scanRequest", scanRequest);
+            model.addAttribute("recentScans", scanRepository.findTop20ByOrderByCreatedAtDesc());
+            model.addAttribute("insufficientDataError", response.getVerdictDescription());
+            return "index";
+        }
+
         return "redirect:/result/" + response.getScanId();
     }
 

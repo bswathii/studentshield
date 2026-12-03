@@ -3,212 +3,267 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudentShield — Multi-Signal Opportunity Intelligence System</title>
-    <!-- Tailwind CSS CDN -->
+    <title>StudentShield — Is This Job/Internship Real?</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f0fdf4',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            900: '#064e3b',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-500 selection:text-white">
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans antialiased">
 
-    <!-- Top Navigation Header -->
-    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg">
                     <i class="fa-solid fa-shield-halved text-white text-xl"></i>
                 </div>
                 <div>
                     <span class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">StudentShield</span>
-                    <span class="text-xs ml-2 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">India v1.0</span>
+                    <span class="text-xs ml-2 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">India</span>
                 </div>
             </div>
             <nav class="flex items-center space-x-6 text-sm font-medium">
-                <a href="/" class="text-emerald-400 hover:text-emerald-300 transition">Opportunity Scanner</a>
-                <a href="/community" class="text-slate-300 hover:text-white transition">Community Scam Ledger</a>
-                <a href="/research" class="text-slate-300 hover:text-white transition">Academic Research & Ablation</a>
-                <a href="/swagger-ui.html" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center space-x-1.5">
-                    <i class="fa-solid fa-code text-xs text-emerald-400"></i>
-                    <span>OpenAPI Spec</span>
-                </a>
+                <a href="/" class="text-emerald-400">Scam Checker</a>
+                <a href="/community" class="text-slate-400 hover:text-white transition">Reported Scams</a>
+                <a href="/research" class="text-slate-400 hover:text-white transition">How It Works</a>
             </nav>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-10">
+    <main class="flex-grow max-w-6xl mx-auto px-4 py-10 w-full space-y-10">
 
-        <!-- Hero Banner -->
+        <!-- Hero -->
         <div class="text-center max-w-3xl mx-auto space-y-4">
-            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs text-slate-300">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Safeguarding Indian Higher-Ed from Internship Fraud & Financial Extortion</span>
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-medium">
+                <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+                <span>Protecting Indian students from fake internship &amp; job scams</span>
             </div>
             <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                Detect Fake Job & Internship Offers <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">Before You Pay</span>
+                Is That Job Offer <span class="bg-gradient-to-r from-rose-400 via-amber-300 to-emerald-400 bg-clip-text text-transparent">Real or a Scam?</span>
             </h1>
             <p class="text-slate-400 text-base sm:text-lg">
-                Multi-signal Opportunity Intelligence combining calibrated NLP text classification, 30 explainable heuristic rules, DNS/MX lookups, and UPI payment verification.
+                Paste any job message, WhatsApp forward, or offer letter below. We'll check it for 30+ common fraud patterns used to target Indian college students.
             </p>
         </div>
 
-        <!-- Threat Archetypes Strip -->
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-            <div class="bg-slate-800/50 border border-slate-700/60 p-3 rounded-xl flex items-center space-x-3">
-                <i class="fa-solid fa-hand-holding-dollar text-rose-400 text-xl"></i>
-                <div>
-                    <div class="text-xs font-bold text-white">Advance Fee</div>
-                    <div class="text-[10px] text-slate-400">Registration / Kit Charges</div>
-                </div>
+        <!-- Common Scam Types Strip -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-center">
+            <div class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl">
+                <div class="text-rose-400 text-xl mb-1">💸</div>
+                <div class="text-xs font-bold text-white">Pay-to-Join Scams</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">Registration / kit fees</div>
             </div>
-            <div class="bg-slate-800/50 border border-slate-700/60 p-3 rounded-xl flex items-center space-x-3">
-                <i class="fa-brands fa-telegram text-sky-400 text-xl"></i>
-                <div>
-                    <div class="text-xs font-bold text-white">Task / Ponzi</div>
-                    <div class="text-[10px] text-slate-400">YouTube Like & Earn Tasks</div>
-                </div>
+            <div class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl">
+                <div class="text-sky-400 text-xl mb-1">📱</div>
+                <div class="text-xs font-bold text-white">YouTube / Telegram Tasks</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">Like &amp; earn Ponzi traps</div>
             </div>
-            <div class="bg-slate-800/50 border border-slate-700/60 p-3 rounded-xl flex items-center space-x-3">
-                <i class="fa-solid fa-masks-theater text-amber-400 text-xl"></i>
-                <div>
-                    <div class="text-xs font-bold text-white">Brand Impersonation</div>
-                    <div class="text-[10px] text-slate-400">Typosquatting & Webmail</div>
-                </div>
+            <div class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl">
+                <div class="text-amber-400 text-xl mb-1">🎭</div>
+                <div class="text-xs font-bold text-white">Fake Company Names</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">TCS, Infosys lookalikes</div>
             </div>
-            <div class="bg-slate-800/50 border border-slate-700/60 p-3 rounded-xl flex items-center space-x-3">
-                <i class="fa-solid fa-id-card text-purple-400 text-xl"></i>
-                <div>
-                    <div class="text-xs font-bold text-white">PII Harvesting</div>
-                    <div class="text-[10px] text-slate-400">Premature Aadhaar/PAN Scans</div>
-                </div>
+            <div class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl">
+                <div class="text-purple-400 text-xl mb-1">🪪</div>
+                <div class="text-xs font-bold text-white">ID / Aadhaar Theft</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">Documents requested early</div>
             </div>
-            <div class="bg-slate-800/50 border border-slate-700/60 p-3 rounded-xl flex items-center space-x-3 col-span-2 md:col-span-1">
-                <i class="fa-solid fa-certificate text-teal-400 text-xl"></i>
-                <div>
-                    <div class="text-xs font-bold text-white">Certificate Mills</div>
-                    <div class="text-[10px] text-slate-400">Paid Guaranteed Offer Letters</div>
-                </div>
+            <div class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl col-span-2 md:col-span-1">
+                <div class="text-teal-400 text-xl mb-1">📜</div>
+                <div class="text-xs font-bold text-white">Paid Certificates</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">₹15,000 "guaranteed" offers</div>
             </div>
         </div>
 
-        <!-- Scanner Card with Dual-Track Interface -->
+        <!-- Insufficient Data Error Banner -->
+        <div th:if="${insufficientDataError}" class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-5 flex items-start space-x-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-triangle-exclamation text-amber-400 text-lg"></i>
+            </div>
+            <div>
+                <div class="font-bold text-amber-300 text-sm mb-1">Not enough information to check</div>
+                <p class="text-amber-200/80 text-sm" th:text="${insufficientDataError}"></p>
+                <p class="text-slate-400 text-xs mt-2">
+                    <strong class="text-slate-300">What to paste:</strong>
+                    The full message from WhatsApp/Telegram, the job description email, or the offer letter text. Even 2–3 sentences from a recruiter is enough.
+                </p>
+            </div>
+        </div>
+
+        <!-- Scanner Card -->
         <div class="bg-slate-950 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+
             <!-- Tabs -->
             <div class="border-b border-slate-800 bg-slate-900/60 px-6 py-4 flex items-center justify-between">
-                <div class="flex space-x-4">
-                    <button id="btnQuickTab" onclick="switchTab('quick')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500 text-white shadow-md shadow-emerald-500/20 transition flex items-center space-x-2">
+                <div class="flex space-x-3">
+                    <button id="btnQuickTab" onclick="switchTab('quick')"
+                            class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500 text-white shadow-md transition flex items-center space-x-2">
                         <i class="fa-solid fa-bolt text-xs"></i>
-                        <span>Quick Scan (Raw Text / Forward)</span>
+                        <span>Quick Check (Paste Message)</span>
                     </button>
-                    <button id="btnDeepTab" onclick="switchTab('deep')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center space-x-2">
+                    <button id="btnDeepTab" onclick="switchTab('deep')"
+                            class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center space-x-2">
                         <i class="fa-solid fa-magnifying-glass-chart text-xs"></i>
-                        <span>Deep Verification (Structured Details)</span>
+                        <span>Full Check (Add Company Details)</span>
                     </button>
                 </div>
-                <div class="text-xs text-slate-400 hidden sm:block">
-                    <i class="fa-solid fa-lock text-emerald-400 mr-1"></i> SHA-256 Client-Side Anonymization
+                <div class="text-xs text-slate-500 hidden sm:block">
+                    <i class="fa-solid fa-lock text-emerald-400 mr-1"></i> Your data stays private
                 </div>
             </div>
 
-            <!-- Form -->
             <form th:action="@{/scan}" th:object="${scanRequest}" method="post" class="p-6 sm:p-8 space-y-6">
 
-                <!-- Quick Samples Injection Pills -->
-                <div class="flex flex-wrap items-center gap-2 text-xs">
-                    <span class="text-slate-400 font-medium mr-1"><i class="fa-solid fa-flask text-emerald-400 mr-1"></i>Try Instant Presets:</span>
-                    <button type="button" onclick="loadSample('advance_fee')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-rose-300 border border-rose-500/20 transition">
-                        🚨 TCS Laptop Deposit Scam
-                    </button>
-                    <button type="button" onclick="loadSample('task_ponzi')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/20 transition">
-                        📱 Telegram YouTube Task Scam
-                    </button>
-                    <button type="button" onclick="loadSample('genuine_mnc')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/20 transition">
-                        ✅ Genuine Infosys Internship
-                    </button>
-                    <button type="button" onclick="loadSample('startup_gmail')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/20 transition">
-                        🛡️ Startup on Gmail (False Positive Test)
-                    </button>
+                <!-- Sample Presets -->
+                <div class="space-y-2">
+                    <p class="text-xs text-slate-500 font-medium">
+                        <i class="fa-solid fa-flask text-emerald-400 mr-1"></i>
+                        Try a sample to see how it works:
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="loadSample('advance_fee')"
+                                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/40 text-rose-300 border border-rose-500/20 text-xs transition">
+                            🚨 "Pay ₹1,499 for training kit" (TCS Fake)
+                        </button>
+                        <button type="button" onclick="loadSample('task_ponzi')"
+                                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-900/40 text-sky-300 border border-sky-500/20 text-xs transition">
+                            📱 Earn ₹5,000/day on Telegram (Task Scam)
+                        </button>
+                        <button type="button" onclick="loadSample('genuine_mnc')"
+                                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-900/40 text-emerald-300 border border-emerald-500/20 text-xs transition">
+                            ✅ Real Infosys Campus Internship
+                        </button>
+                        <button type="button" onclick="loadSample('startup_gmail')"
+                                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-900/40 text-amber-300 border border-amber-500/20 text-xs transition">
+                            🛡️ Legit Startup Using Gmail
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Deep Scan Fields (Initially Hidden) -->
+                <!-- Extra fields for Full Check mode (initially hidden) -->
                 <div id="deepFields" class="grid grid-cols-1 md:grid-cols-3 gap-4 hidden">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Company / Organization Name</label>
-                        <input type="text" id="companyName" th:field="*{companyName}" placeholder="e.g. Tata Consultancy Services" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-slate-500 outline-none">
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Company Name <span class="text-slate-500 font-normal">(optional)</span></label>
+                        <input type="text" id="companyName" th:field="*{companyName}"
+                               placeholder="e.g. Tata Consultancy Services"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-slate-500 outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Recruiter Email Address</label>
-                        <input type="email" id="recruiterEmail" th:field="*{recruiterEmail}" placeholder="e.g. hr-tcs-careers@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-slate-500 outline-none">
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Recruiter's Email <span class="text-slate-500 font-normal">(optional)</span></label>
+                        <input type="email" id="recruiterEmail" th:field="*{recruiterEmail}"
+                               placeholder="e.g. hr-tcs-careers@gmail.com"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-slate-500 outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Opportunity / Career URL</label>
-                        <input type="text" id="opportunityUrl" th:field="*{opportunityUrl}" placeholder="e.g. https://tcs-careers-in.com/apply" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-slate-500 outline-none">
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Company / Apply Link <span class="text-slate-500 font-normal">(optional)</span></label>
+                        <input type="text" id="opportunityUrl" th:field="*{opportunityUrl}"
+                               placeholder="e.g. https://tcs-careers-in.com/apply"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-slate-500 outline-none">
                     </div>
                 </div>
 
-                <!-- Text Area for Description / Message -->
+                <!-- Main Text Area -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5 flex justify-between">
-                        <span>Paste Offer Letter, WhatsApp Forward, Telegram Message, or Job Description</span>
-                        <span class="text-slate-500">Plain text / Unstructured copy</span>
+                    <label class="block text-sm font-bold text-white mb-2">
+                        Paste the full message, email, or job description here
                     </label>
-                    <textarea id="rawDescription" th:field="*{rawDescription}" rows="6" required placeholder="Paste the message or email you received. E.g.: Congratulations! You are selected for Summer Web Development Internship. Please pay Rs 1,499 for your onboarding training kit and badge to GooglePay 9876543210..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-slate-500 outline-none leading-relaxed"></textarea>
+                    <p class="text-xs text-slate-500 mb-2">
+                        Works with WhatsApp forwards, Telegram messages, SMS, emails, LinkedIn messages, or any job posting text.
+                    </p>
+                    <textarea id="rawDescription" th:field="*{rawDescription}" rows="7" required
+                              oninput="updateCounter(this)"
+                              placeholder="Example: Congratulations! You have been selected for a Summer Web Development Internship at TCS. Monthly Stipend: ₹28,000. Please pay ₹1,499 registration fee to UPI: studentfee.desk@paytm to confirm your slot. Offer valid for 2 hours only..."
+                              class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-slate-500 outline-none leading-relaxed"></textarea>
+                    <div class="flex items-center justify-between mt-1.5">
+                        <p class="text-xs text-slate-600">Minimum: paste the full message. The more text you give, the more accurate the result.</p>
+                        <span id="charCounter" class="text-xs text-slate-600">0 characters</span>
+                    </div>
                 </div>
 
-                <!-- Communication Channel Selector -->
-                <div class="flex items-center justify-between flex-wrap gap-4 pt-2">
-                    <div class="flex items-center space-x-2 text-xs text-slate-300">
-                        <span>Communication Channel:</span>
-                        <select th:field="*{communicationChannel}" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none focus:border-emerald-500">
-                            <option value="WHATSAPP">WhatsApp Message</option>
-                            <option value="TELEGRAM">Telegram Channel / Chat</option>
-                            <option value="EMAIL">Unsolicited Email</option>
-                            <option value="SMS">SMS Notification</option>
-                            <option value="LINKEDIN">LinkedIn InMail</option>
-                            <option value="OFFICIAL_PORTAL">Official Career Portal</option>
+                <!-- Channel + Submit -->
+                <div class="flex items-center justify-between flex-wrap gap-4">
+                    <div class="flex items-center space-x-2 text-xs text-slate-400">
+                        <span>Where did you receive this?</span>
+                        <select th:field="*{communicationChannel}"
+                                class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none focus:border-emerald-500">
+                            <option value="WHATSAPP">WhatsApp</option>
+                            <option value="TELEGRAM">Telegram</option>
+                            <option value="EMAIL">Email</option>
+                            <option value="SMS">SMS</option>
+                            <option value="LINKEDIN">LinkedIn</option>
+                            <option value="OFFICIAL_PORTAL">Official Job Portal</option>
                         </select>
                     </div>
-
-                    <button type="submit" class="px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center space-x-2">
+                    <button type="submit" id="submitBtn"
+                            class="px-8 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center space-x-2">
                         <i class="fa-solid fa-shield-virus"></i>
-                        <span>Run Multi-Signal Assessment</span>
+                        <span id="submitLabel">Check for Scam</span>
                     </button>
                 </div>
             </form>
         </div>
 
-        <!-- Recent Opportunity Scans Stream -->
+        <!-- How It Works -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
+            <h3 class="text-lg font-bold text-white text-center">How StudentShield Protects You</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/20 flex items-center justify-center mx-auto">
+                        <i class="fa-solid fa-brain text-purple-400 text-xl"></i>
+                    </div>
+                    <div class="font-bold text-white text-sm">AI Reads the Message</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Our AI was trained on thousands of real scam messages to recognize suspicious writing patterns, even when scammers change the wording.</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/20 flex items-center justify-center mx-auto">
+                        <i class="fa-solid fa-list-check text-rose-400 text-xl"></i>
+                    </div>
+                    <div class="font-bold text-white text-sm">30 Scam Red Flags Checked</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">We scan for specific fraud tactics: advance fees, laptop deposits, UPI payments, OTP requests, Aadhaar demands, and 25 more patterns.</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/20 flex items-center justify-center mx-auto">
+                        <i class="fa-solid fa-globe text-sky-400 text-xl"></i>
+                    </div>
+                    <div class="font-bold text-white text-sm">Website &amp; Email Verified</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">We check if the company website is fake (e.g. tcs-careers-in.com pretending to be TCS), if the email is on a real corporate domain, and more.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Warning strip: Never Pay -->
+        <div class="border border-rose-500/30 bg-rose-500/5 rounded-2xl p-5">
+            <div class="flex items-start space-x-3">
+                <i class="fa-solid fa-hand text-rose-400 text-xl mt-0.5 flex-shrink-0"></i>
+                <div>
+                    <div class="font-bold text-rose-300 text-sm mb-1">Golden Rule: Legitimate companies NEVER ask you to pay first</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        If anyone asks you to pay a <strong class="text-slate-300">registration fee</strong>, <strong class="text-slate-300">laptop deposit</strong>, <strong class="text-slate-300">training kit charge</strong>, or <strong class="text-slate-300">security deposit</strong> before you start working — it is a scam.
+                        Real employers pay <em>you</em>, they never ask for payment.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Scans -->
         <div th:if="${recentScans != null and not #lists.isEmpty(recentScans)}" class="space-y-4">
-            <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+            <h3 class="text-base font-bold text-white flex items-center space-x-2">
                 <i class="fa-solid fa-clock-rotate-left text-emerald-400"></i>
-                <span>Recently Analyzed Opportunities</span>
+                <span>Recently Checked</span>
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div th:each="scan : ${recentScans}" class="bg-slate-950 border border-slate-800 p-4 rounded-xl hover:border-slate-700 transition">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="font-bold text-sm text-white truncate max-w-[180px]" th:text="${scan.companyName}">TechCorp</span>
-                        <span th:class="${scan.verdict == 'SAFE' ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : (scan.verdict == 'UNVERIFIED' ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20' : 'px-2 py-0.5 rounded text-[11px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20')}" th:text="${scan.verdict}">SAFE</span>
+                        <span class="font-bold text-sm text-white truncate max-w-[180px]" th:text="${scan.companyName}">Company</span>
+                        <span th:class="${scan.verdict == 'SAFE' ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                                       : (scan.verdict == 'UNVERIFIED' ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20'
+                                       : 'px-2 py-0.5 rounded text-[11px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20')}"
+                              th:text="${scan.verdict == 'SAFE' ? '✅ Looks Safe' : (scan.verdict == 'UNVERIFIED' ? '⚠️ Needs Caution' : '🚨 Likely Scam')}">SAFE</span>
                     </div>
-                    <p class="text-xs text-slate-400 line-clamp-2 mb-3" th:text="${scan.cleanTextSample}">Opportunity text sample...</p>
+                    <p class="text-xs text-slate-400 line-clamp-2 mb-3" th:text="${scan.cleanTextSample}">Message preview...</p>
                     <div class="flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-800/80 pt-2">
-                        <span>Risk: <strong th:class="${scan.compositeRisk < 30 ? 'text-emerald-400' : (scan.compositeRisk < 60 ? 'text-amber-400' : 'text-rose-400')}" th:text="${scan.compositeRisk}">24.5</strong>/100</span>
-                        <a th:href="@{'/result/' + ${scan.id}}" class="text-emerald-400 hover:text-emerald-300 font-medium">View Report &rarr;</a>
+                        <span>Risk: <strong th:class="${scan.compositeRisk < 30 ? 'text-emerald-400' : (scan.compositeRisk < 60 ? 'text-amber-400' : 'text-rose-400')}"
+                                           th:text="${scan.compositeRisk}">24.5</strong>/100</span>
+                        <a th:href="@{'/result/' + ${scan.id}}" class="text-emerald-400 hover:text-emerald-300 font-medium">See Full Report &rarr;</a>
                     </div>
                 </div>
             </div>
@@ -217,28 +272,52 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-800 bg-slate-950 py-8 text-center text-xs text-slate-500 space-y-2">
-        <p>StudentShield is an open-source academic and safety project engineered for Indian University students.</p>
-        <p>Powered by Pure Java TF-IDF Runtime &bull; 30 Explainable Heuristics &bull; Caffeine Async DNS Cache &bull; Spring Boot 3</p>
+    <footer class="border-t border-slate-800 bg-slate-950 py-8 text-center space-y-2">
+        <p class="text-xs text-slate-500">StudentShield is free and open-source. Built to protect Indian college students from recruitment fraud.</p>
+        <p class="text-xs text-slate-600">Cyber Crime Helpline: <strong class="text-slate-400">1930</strong> &bull; <a href="https://cybercrime.gov.in" target="_blank" class="text-sky-500 hover:underline">cybercrime.gov.in</a></p>
     </footer>
 
-    <!-- Presets Script -->
     <script>
         function switchTab(mode) {
             const deepFields = document.getElementById('deepFields');
             const btnQuick = document.getElementById('btnQuickTab');
             const btnDeep = document.getElementById('btnDeepTab');
-
+            const activeClass = 'px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500 text-white shadow-md transition flex items-center space-x-2';
+            const inactiveClass = 'px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center space-x-2';
             if (mode === 'deep') {
                 deepFields.classList.remove('hidden');
-                btnDeep.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500 text-white shadow-md shadow-emerald-500/20 transition flex items-center space-x-2';
-                btnQuick.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center space-x-2';
+                btnDeep.className = activeClass;
+                btnQuick.className = inactiveClass;
             } else {
                 deepFields.classList.add('hidden');
-                btnQuick.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500 text-white shadow-md shadow-emerald-500/20 transition flex items-center space-x-2';
-                btnDeep.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center space-x-2';
+                btnQuick.className = activeClass;
+                btnDeep.className = inactiveClass;
             }
         }
+
+        function updateCounter(textarea) {
+            const len = textarea.value.length;
+            const counter = document.getElementById('charCounter');
+            if (counter) {
+                counter.textContent = len + ' characters';
+                counter.className = len < 40 ? 'text-xs text-rose-400' : (len < 100 ? 'text-xs text-amber-400' : 'text-xs text-emerald-400');
+            }
+        }
+
+        // Loading state on form submit
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function() {
+                    const btn = document.getElementById('submitBtn');
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Checking... please wait</span>';
+                        btn.className = btn.className.replace('from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500', 'from-slate-600 to-slate-700 cursor-not-allowed');
+                    }
+                });
+            }
+        });
 
         function loadSample(type) {
             switchTab('deep');
@@ -251,22 +330,22 @@
                 company.value = "Tata Consultancy Services";
                 email.value = "hr-tcs-careers@gmail.com";
                 url.value = "http://tcs-careers-in.com/apply";
-                desc.value = "Congratulations! You are shortlisted for Summer Web Development Internship at TCS. Monthly Stipend: Rs 28,000. As per company logistics policy, candidate must deposit refundable security transit courier charges of Rs 1,499 via PhonePe/GPay to UPI: studentfee.desk@paytm. Offer expires in 2 hours!";
+                desc.value = "Congratulations! You are shortlisted for Summer Web Development Internship at TCS. Monthly Stipend: Rs 28,000. As per company logistics policy, all selected candidates must deposit a refundable security transit courier charges of Rs 1,499 via PhonePe or Google Pay to UPI ID: studentfee.desk@paytm before the offer letter is released. Offer expires in 2 hours! Do not share this message.";
             } else if (type === 'task_ponzi') {
                 company.value = "Global Media Task Services";
                 email.value = "taskhead@yahoo.com";
                 url.value = "https://t.me/vip_tasks_india";
-                desc.value = "Earn Rs 2,500 to Rs 5,000 daily part-time! No technical skills needed. Just like 5 YouTube videos and rate Google Business profiles. Direct payout to your Google Pay or PhonePe. Contact our official HR Coordinator on Telegram: @hr_media_291. Work only 30 minutes a day!";
+                desc.value = "Earn Rs 2,500 to Rs 5,000 daily part-time from your mobile! No technical skills required. Just like 5 YouTube videos and rate Google Business profiles each day. Direct payout to your Google Pay or PhonePe. Contact our official HR Coordinator on Telegram: @hr_media_291. Work only 30 minutes per day from anywhere. No interview, no experience needed. Direct selection. Join our VIP Telegram group and deposit Rs 500 to unlock your first task batch.";
             } else if (type === 'genuine_mnc') {
                 company.value = "Infosys Limited";
                 email.value = "campus.recruitment@infosys.com";
                 url.value = "https://infosys.com/careers/jobs/8492";
-                desc.value = "Join Infosys as a Software Engineering Intern under our annual Summer Campus Cohort. You will collaborate with senior architects to design RESTful microservices and write modular unit tests. Selection Process: Round 1: Online Technical Assessment (HackerRank), Round 2: Technical Interview. No application fees or deposits will ever be charged. Apply strictly through our official portal.";
+                desc.value = "Join Infosys as a Software Engineering Intern under our annual Summer Campus Cohort. You will collaborate with senior architects to design RESTful microservices and write modular unit tests. Selection Process: Round 1: Online Technical Assessment on HackerRank. Round 2: Technical Interview with the engineering team. Stipend: Rs 20,000 per month. No application fees, registration fees, or deposits will ever be charged. Apply strictly through our official portal at infosys.com.";
             } else if (type === 'startup_gmail') {
                 company.value = "NexusBloom AI";
                 email.value = "founder.nexusbloom@gmail.com";
                 url.value = "https://nexusbloom.ai";
-                desc.value = "NexusBloom AI is an early-stage conversational agent startup founded by IIT graduates. We are hiring a Full-Stack React/Node.js Intern for 3 months. Stipend: Rs 20,000/month. We will conduct 2 rounds of technical Google Meet interviews. We never ask for any money or security deposits. Apply with your GitHub profile.";
+                desc.value = "NexusBloom AI is an early-stage conversational agent startup founded by IIT Bombay graduates. We are hiring a Full-Stack React and Node.js Intern for 3 months. Stipend: Rs 20,000 per month. We will conduct two rounds of technical Google Meet interviews. We never ask for any money, security deposits, or registration fees. Apply by sharing your GitHub profile and a short note about yourself.";
             }
         }
     </script>

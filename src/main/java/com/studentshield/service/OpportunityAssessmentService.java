@@ -53,12 +53,72 @@ public class OpportunityAssessmentService {
         this.scanRepository = scanRepository;
     }
 
+    // ── Text Sufficiency Gate ──────────────────────────────────────────────────
+    // Returns a human-readable error key if the input is too short, random, or
+    // clearly not an opportunity description — before wasting any ML/rule cycles.
+    private String checkTextSufficiency(String text, String company, String email, String url) {
+        // 1. No input at all
+        if ((text == null || text.isBlank())
+                && (company == null || company.isBlank())
+                && (email == null || email.isBlank())
+                && (url == null || url.isBlank())) {
+            return "EMPTY_INPUT";
+        }
+
+        String t = text != null ? text.trim() : "";
+
+        // 2. Too short to analyse meaningfully
+        if (t.length() < 40) {
+            return "TOO_SHORT";
+        }
+
+        // 3. Too few words
+        String[] words = t.split("\\s+");
+        if (words.length < 8) {
+            return "TOO_FEW_WORDS";
+        }
+
+        // 4. Looks like random keyboard-mash (high ratio of non-alphabetic chars)
+        long alphaCount = t.chars().filter(Character::isLetter).count();
+        if (alphaCount < t.length() * 0.4) {
+            return "GIBBERISH";
+        }
+
+        // 5. No opportunity / threat-related keyword present at all
+        String lower = t.toLowerCase();
+        boolean hasOpportunitySignal =
+                lower.contains("intern") || lower.contains("job") || lower.contains("work") ||
+                lower.contains("salary") || lower.contains("stipend") || lower.contains("hire") ||
+                lower.contains("recruit") || lower.contains("apply") || lower.contains("earn") ||
+                lower.contains("fee") || lower.contains("deposit") || lower.contains("registration") ||
+                lower.contains("training") || lower.contains("certificate") || lower.contains("course") ||
+                lower.contains("task") || lower.contains("telegram") || lower.contains("whatsapp") ||
+                lower.contains("selected") || lower.contains("congratulations") || lower.contains("offer") ||
+                lower.contains("company") || lower.contains("position") || lower.contains("vacancy") ||
+                lower.contains("freelance") || lower.contains("remote") || lower.contains("part-time") ||
+                lower.contains("part time") || lower.contains("upi") || lower.contains("paytm") ||
+                (email != null && !email.isBlank()) || (url != null && !url.isBlank()) ||
+                (company != null && !company.isBlank());
+
+        if (!hasOpportunitySignal) {
+            return "NOT_OPPORTUNITY";
+        }
+
+        return null; // All good
+    }
+
     @Transactional
     public ScanResponse assessOpportunity(ScanRequest request, String clientIp) {
         String rawText = request.getRawDescription();
         String recruiterEmail = request.getRecruiterEmail();
         String opportunityUrl = request.getOpportunityUrl();
         String companyName = request.getCompanyName();
+
+        // ── Sufficiency Gate: reject before expensive ML/rule processing ──────
+        String insufficiencyReason = checkTextSufficiency(rawText, companyName, recruiterEmail, opportunityUrl);
+        if (insufficiencyReason != null) {
+            return buildInsufficientDataResponse(insufficiencyReason);
+        }
 
         // Tier 1: ML Statistical Text Classification Score
         double sMl = mlClassifier.predictScamProbability(rawText);
@@ -183,6 +243,39 @@ public class OpportunityAssessmentService {
         response.setStudentSafetyChecklist(checklist);
 
         return response;
+    }
+
+    // ── Build a user-friendly INSUFFICIENT_DATA response ─────────────────────
+    private ScanResponse buildInsufficientDataResponse(String reason) {
+        ScanResponse r = new ScanResponse();
+        r.setScanId(null);
+        r.setTimestamp(Instant.now());
+        r.setCompositeRiskScore(0.0);
+        r.setVerdict("INSUFFICIENT_DATA");
+
+        switch (reason) {
+            case "EMPTY_INPUT" ->
+                r.setVerdictDescription("Nothing was provided. Please paste the full job/internship message you received.");
+            case "TOO_SHORT" ->
+                r.setVerdictDescription("The text you pasted is too short to analyze. Please paste the complete message — at least a few sentences.");
+            case "TOO_FEW_WORDS" ->
+                r.setVerdictDescription("Not enough content to scan. We need the full job or internship message, not just a few words.");
+            case "GIBBERISH" ->
+                r.setVerdictDescription("The input doesn't look like readable text. Please paste the actual message, email, or offer letter you received.");
+            case "NOT_OPPORTUNITY" ->
+                r.setVerdictDescription("This doesn't appear to be a job, internship, or course offer. Please paste the actual message you received from a recruiter or platform.");
+            default ->
+                r.setVerdictDescription("Not enough information to analyze. Please include the full message text, company name, or recruiter email.");
+        }
+
+        r.setTriggeredRules(new ArrayList<>());
+        r.setRecommendedActions(List.of(
+            "Paste the full WhatsApp forward, email, or offer letter text into the message box.",
+            "Include the company name and recruiter's email address if you have them.",
+            "Even a 2-3 sentence message from a recruiter is enough for a basic check."
+        ));
+        r.setStudentSafetyChecklist(new ArrayList<>());
+        return r;
     }
 
     private boolean isCorporateMatch(String email, String domain) {

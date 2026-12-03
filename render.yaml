@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: studentshield
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx384m"

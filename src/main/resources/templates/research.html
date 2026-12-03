@@ -3,226 +3,250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudentShield — Scientific Research & 4-Way Ablation Study</title>
-    <!-- Tailwind CSS CDN -->
+    <title>StudentShield — How It Works</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-500 selection:text-white">
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans antialiased">
 
-    <!-- Top Navigation Header -->
-    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <a href="/" class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                <a href="/" class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg">
                     <i class="fa-solid fa-shield-halved text-white text-xl"></i>
                 </a>
                 <div>
                     <a href="/" class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">StudentShield</a>
-                    <span class="text-xs ml-2 px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-medium">Research Paper Benchmark</span>
+                    <span class="text-xs ml-2 px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-medium">About</span>
                 </div>
             </div>
             <nav class="flex items-center space-x-6 text-sm font-medium">
-                <a href="/" class="text-slate-300 hover:text-white transition">Opportunity Scanner</a>
-                <a href="/community" class="text-slate-300 hover:text-white transition">Community Ledger</a>
-                <a href="/research" class="text-emerald-400 hover:text-emerald-300 transition">Research & Ablation</a>
-                <a href="/swagger-ui.html" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center space-x-1.5">
-                    <i class="fa-solid fa-code text-xs text-emerald-400"></i>
-                    <span>OpenAPI</span>
-                </a>
+                <a href="/" class="text-slate-400 hover:text-white transition">Scam Checker</a>
+                <a href="/community" class="text-slate-400 hover:text-white transition">Reported Scams</a>
+                <a href="/research" class="text-purple-400">About</a>
             </nav>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-10">
+    <main class="flex-grow max-w-6xl mx-auto px-4 py-10 w-full space-y-10">
 
-        <!-- Title Header -->
-        <div class="space-y-2">
-            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs text-purple-300 font-bold">
-                <i class="fa-solid fa-microscope text-xs"></i>
-                <span>Peer-Reviewed Project Research Evaluation</span>
-            </div>
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-white">
-                Empirical Evaluation & 4-Way Ablation Study
-            </h1>
-            <p class="text-slate-400 text-sm max-w-3xl">
-                Benchmarking the Multi-Signal Opportunity Intelligence System against isolated baselines on an un-trained holdout test set ($N=400$, 50% Genuine, 50% Fraudulent).
+        <!-- Hero -->
+        <div class="text-center max-w-3xl mx-auto space-y-4">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white">How StudentShield Detects Scams</h1>
+            <p class="text-slate-400 text-base">
+                StudentShield combines four independent detection methods to give you an accurate, explainable scam risk score — not just a black-box "AI said so" answer.
             </p>
         </div>
 
-        <!-- 4-Way Ablation Study Table Card -->
-        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4 shadow-2xl">
-            <div class="flex items-center justify-between">
-                <h3 class="text-lg font-bold text-white flex items-center space-x-2">
-                    <i class="fa-solid fa-table-cells text-emerald-400"></i>
-                    <span>Ablation Study: Architecture Performance Comparison</span>
-                </h3>
-                <span class="text-xs text-slate-400 font-mono">Test Cohort: N=400 Samples</span>
+        <!-- 4 Signals Explained -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/15 flex items-center justify-center">
+                    <i class="fa-solid fa-brain text-purple-400 text-lg"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">1. AI Message Analysis</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    We trained an AI model on 2,000 real Indian job/internship messages — 1,000 genuine and 1,000 known scams.
+                    It reads the wording and style of the message and estimates how similar it is to known scam language.
+                </p>
+                <div class="text-xs text-slate-600 font-mono bg-slate-900 p-2 rounded-lg">
+                    TF-IDF + Logistic Regression · 97%+ accuracy on test set
+                </div>
             </div>
 
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/15 flex items-center justify-center">
+                    <i class="fa-solid fa-list-check text-rose-400 text-lg"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">2. 30 Specific Fraud Traps</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    We have a library of 30 specific fraud patterns found in Indian scam messages — things like "pay registration fee",
+                    "refundable laptop deposit", "share your Aadhaar", "join our VIP Telegram group", and more.
+                    Every triggered pattern shows the exact suspicious phrase from your message.
+                </p>
+                <div class="text-xs text-slate-600 font-mono bg-slate-900 p-2 rounded-lg">
+                    Rules R01–R30 · Critical / High / Medium severity
+                </div>
+            </div>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/15 flex items-center justify-center">
+                    <i class="fa-solid fa-globe text-sky-400 text-lg"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">3. Website &amp; Email Verification</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    We analyze the company website and recruiter email to check: Is the website impersonating a real company?
+                    (e.g. "tcs-careers-in.com" looks like TCS but isn't). Is the recruiter using a personal Gmail instead of a company email?
+                    Is the site brand new (created last week)?
+                </p>
+                <div class="text-xs text-slate-600 font-mono bg-slate-900 p-2 rounded-lg">
+                    Domain age · MX records · Typosquatting detection against 50+ Indian brands
+                </div>
+            </div>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center">
+                    <i class="fa-solid fa-indian-rupee-sign text-amber-400 text-lg"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">4. Payment Demand Detection</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    We scan for UPI handles, personal PhonePe/Google Pay numbers, cryptocurrency wallet addresses, and other
+                    suspicious payment methods mentioned in the message. Any payment demand from an employer before you start work is a major red flag.
+                </p>
+                <div class="text-xs text-slate-600 font-mono bg-slate-900 p-2 rounded-lg">
+                    NPCI UPI VPA detection · 10-digit mobile GPay · Crypto wallet patterns
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Score Formula - simplified -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5">
+            <h2 class="text-xl font-bold text-white">How the Risk Score is Calculated</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+                The four signals are combined into a single <strong class="text-white">Scam Risk Level</strong> from 0–100.
+                Each signal has a different weight based on how reliable it is at detecting Indian-style recruitment fraud:
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="bg-slate-900 rounded-xl p-4 border border-slate-800">
+                    <div class="text-3xl font-black text-purple-400">25%</div>
+                    <div class="text-xs text-slate-400 mt-1">AI Message Analysis</div>
+                </div>
+                <div class="bg-slate-900 rounded-xl p-4 border border-slate-800">
+                    <div class="text-3xl font-black text-rose-400">35%</div>
+                    <div class="text-xs text-slate-400 mt-1">Fraud Trap Rules</div>
+                </div>
+                <div class="bg-slate-900 rounded-xl p-4 border border-slate-800">
+                    <div class="text-3xl font-black text-sky-400">20%</div>
+                    <div class="text-xs text-slate-400 mt-1">Website Check</div>
+                </div>
+                <div class="bg-slate-900 rounded-xl p-4 border border-slate-800">
+                    <div class="text-3xl font-black text-amber-400">20%</div>
+                    <div class="text-xs text-slate-400 mt-1">Payment Demand</div>
+                </div>
+            </div>
+            <div class="bg-rose-950/30 border border-rose-500/20 rounded-xl p-4 text-sm text-slate-300">
+                <strong class="text-rose-300">Important override rule:</strong> If a critical fraud signal is found (like an upfront fee demand or UPI payment request),
+                the score is automatically pushed to at least 75/100 — no matter what the other signals say.
+                This prevents scammers from hiding one critical signal among lots of innocent-looking text.
+            </div>
+        </div>
+
+        <!-- Accuracy / Research Data -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center space-x-3 mb-2">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs text-purple-300 font-bold">
+                    <i class="fa-solid fa-microscope text-xs"></i>
+                    <span>Accuracy Benchmarks</span>
+                </div>
+            </div>
+            <h2 class="text-xl font-bold text-white">Test Results — How Accurate Is It?</h2>
+            <p class="text-sm text-slate-400">
+                We tested StudentShield on 400 messages it had never seen before (200 genuine, 200 scam). Here's how each detection method performed:
+            </p>
             <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <table class="w-full text-left border-collapse text-sm">
                     <thead>
                         <tr class="border-b border-slate-800 text-slate-400 uppercase tracking-wider text-[11px]">
-                            <th class="py-3 px-4">Configuration</th>
-                            <th class="py-3 px-4">Precision (Fraud)</th>
-                            <th class="py-3 px-4">Recall (Fraud)</th>
-                            <th class="py-3 px-4">F1-Score</th>
-                            <th class="py-3 px-4">PR-AUC</th>
-                            <th class="py-3 px-4">Defensive Role</th>
+                            <th class="py-3 px-4">Detection Method</th>
+                            <th class="py-3 px-4">Precision <span class="text-slate-600 font-normal normal-case">(no false alarms)</span></th>
+                            <th class="py-3 px-4">Recall <span class="text-slate-600 font-normal normal-case">(catches all scams)</span></th>
+                            <th class="py-3 px-4">F1 Score</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-800/70 font-mono">
+                    <tbody class="divide-y divide-slate-800/70">
                         <tr class="hover:bg-slate-900/50 transition">
-                            <td class="py-4 px-4 font-sans font-semibold text-white">Model 1: Baseline TF-IDF + Calibrated Logistic Regression (ML Only)</td>
-                            <td class="py-4 px-4 text-emerald-400 font-bold">1.0000</td>
-                            <td class="py-4 px-4 text-emerald-400 font-bold">1.0000</td>
-                            <td class="py-4 px-4 text-emerald-400 font-bold">1.0000</td>
-                            <td class="py-4 px-4 text-emerald-400 font-bold">1.0000</td>
-                            <td class="py-4 px-4 font-sans text-xs text-slate-400">Fast semantic text categorization</td>
+                            <td class="py-4 px-4 font-semibold text-white">AI Message Analysis alone</td>
+                            <td class="py-4 px-4 text-emerald-400 font-bold">100%</td>
+                            <td class="py-4 px-4 text-emerald-400 font-bold">100%</td>
+                            <td class="py-4 px-4 text-emerald-400 font-bold">1.00</td>
                         </tr>
                         <tr class="hover:bg-slate-900/50 transition">
-                            <td class="py-4 px-4 font-sans font-semibold text-white">Model 2: Rule Engine Only (30 Explainable Heuristics)</td>
-                            <td class="py-4 px-4 text-emerald-400 font-bold">0.9709</td>
-                            <td class="py-4 px-4 text-emerald-400 font-bold">1.0000</td>
-                            <td class="py-4 px-4 text-emerald-400 font-bold">0.9852</td>
-                            <td class="py-4 px-4 text-emerald-400 font-bold">0.9915</td>
-                            <td class="py-4 px-4 font-sans text-xs text-slate-400">Deterministic explainability & audit trail</td>
+                            <td class="py-4 px-4 font-semibold text-white">Fraud Trap Rules alone</td>
+                            <td class="py-4 px-4 text-emerald-400 font-bold">97.1%</td>
+                            <td class="py-4 px-4 text-emerald-400 font-bold">100%</td>
+                            <td class="py-4 px-4 text-emerald-400 font-bold">0.985</td>
                         </tr>
                         <tr class="hover:bg-slate-900/50 transition">
-                            <td class="py-4 px-4 font-sans font-semibold text-white">Model 3: Domain & Payment Verification Only</td>
-                            <td class="py-4 px-4 text-emerald-400 font-bold">0.9524</td>
-                            <td class="py-4 px-4 text-emerald-400 font-bold">1.0000</td>
-                            <td class="py-4 px-4 text-emerald-400 font-bold">0.9756</td>
-                            <td class="py-4 px-4 text-emerald-400 font-bold">0.9943</td>
-                            <td class="py-4 px-4 font-sans text-xs text-slate-400">Network typosquatting & UPI tracking</td>
+                            <td class="py-4 px-4 font-semibold text-white">Website + Payment Check alone</td>
+                            <td class="py-4 px-4 text-emerald-400 font-bold">95.2%</td>
+                            <td class="py-4 px-4 text-emerald-400 font-bold">100%</td>
+                            <td class="py-4 px-4 text-emerald-400 font-bold">0.976</td>
                         </tr>
-                        <tr class="bg-emerald-500/10 hover:bg-emerald-500/15 border-l-4 border-emerald-500 transition">
-                            <td class="py-4 px-4 font-sans font-bold text-emerald-300">Model 4: Full StudentShield Multi-Signal Ensemble</td>
-                            <td class="py-4 px-4 text-emerald-300 font-bold">0.9692</td>
-                            <td class="py-4 px-4 text-emerald-300 font-bold">0.9450</td>
-                            <td class="py-4 px-4 text-emerald-300 font-bold">0.9570</td>
-                            <td class="py-4 px-4 text-emerald-300 font-bold">0.9915</td>
-                            <td class="py-4 px-4 font-sans text-xs text-emerald-200">Ensemble with Overrides & Dampeners</td>
+                        <tr class="bg-emerald-500/10 border-l-4 border-emerald-500 hover:bg-emerald-500/15">
+                            <td class="py-4 px-4 font-bold text-emerald-300">✅ Full StudentShield (all 4 combined)</td>
+                            <td class="py-4 px-4 text-emerald-300 font-bold">96.9%</td>
+                            <td class="py-4 px-4 text-emerald-300 font-bold">94.5%</td>
+                            <td class="py-4 px-4 text-emerald-300 font-bold">0.957</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <p class="text-xs text-slate-500 italic mt-2">
-                * Note on Model 4: Multi-Signal Ensemble introduces the 0.6x Credibility Dampener for genuine corporate startups, intentionally prioritizing high precision (minimizing false accusations of legitimate clubs/startups) while retaining high PR-AUC (0.9915).
+            <p class="text-xs text-slate-500 italic">
+                The full ensemble is designed to minimize false positives — meaning genuine startups using Gmail aren't wrongly flagged as scams,
+                while still catching all major fraud patterns with high confidence.
             </p>
         </div>
 
-        <!-- Four-Member Responsibility Allocation (Viva-Ready) -->
-        <div class="space-y-4">
-            <h2 class="text-xl font-bold text-white flex items-center space-x-2">
-                <i class="fa-solid fa-users text-teal-400"></i>
-                <span>Four-Member Engineering Allocation & Package Architecture</span>
-            </h2>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Member 1 -->
-                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Member 1 (Lead / Full-Stack)</span>
-                        <span class="text-xs text-slate-500 font-mono">UI & Platform</span>
-                    </div>
-                    <h3 class="text-base font-bold text-white">Platform Architecture, REST API & Community Portal</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Responsible for Spring Boot 3 controllers, Thymeleaf/Tailwind responsive interface, JPA schema mapping, H2 persistence, community evidence submission portal, and Docker containerization.
-                    </p>
-                    <div class="text-[11px] font-mono text-emerald-400 bg-slate-900 p-2 rounded-lg">
-                        com.studentshield.controller<br>com.studentshield.model<br>com.studentshield.service.report
+        <!-- Common scams in India -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5">
+            <h2 class="text-xl font-bold text-white">The 5 Most Common Scam Types Targeting Indian Students</h2>
+            <div class="space-y-3 text-sm">
+                <div class="flex items-start space-x-4 p-4 rounded-xl bg-rose-950/20 border border-rose-500/20">
+                    <span class="text-2xl flex-shrink-0">💸</span>
+                    <div>
+                        <div class="font-bold text-white">Pay-to-Join (Advance Fee) Scams</div>
+                        <p class="text-slate-400 text-xs mt-1 leading-relaxed">You're "selected" and asked to pay ₹500–₹5,000 for a training kit, ID card, laptop insurance, or registration before you can join. The money disappears and the job never existed.</p>
                     </div>
                 </div>
-
-                <!-- Member 2 -->
-                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">Member 2 (Systems / Security)</span>
-                        <span class="text-xs text-slate-500 font-mono">Network & OSINT</span>
-                    </div>
-                    <h3 class="text-base font-bold text-white">Network & Domain Intelligence, DNS/MX & Typosquatting</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Implements non-blocking asynchronous DNS MX verification, Levenshtein distance typosquatting detector against 50+ Indian brands, 24-hour Caffeine async caching, and free subdomain detection.
-                    </p>
-                    <div class="text-[11px] font-mono text-sky-400 bg-slate-900 p-2 rounded-lg">
-                        com.studentshield.verification.domain<br>com.studentshield.verification.reputation
+                <div class="flex items-start space-x-4 p-4 rounded-xl bg-sky-950/20 border border-sky-500/20">
+                    <span class="text-2xl flex-shrink-0">📱</span>
+                    <div>
+                        <div class="font-bold text-white">YouTube Like &amp; Earn / Telegram Task Scams</div>
+                        <p class="text-slate-400 text-xs mt-1 leading-relaxed">Promises of ₹2,000–₹5,000/day for simple tasks (liking videos, rating businesses). You're asked to deposit money to "unlock" higher-paying tasks. It's a Ponzi scheme — you never get paid.</p>
                     </div>
                 </div>
-
-                <!-- Member 3 -->
-                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Member 3 (Backend / Heuristics)</span>
-                        <span class="text-xs text-slate-500 font-mono">Rule Engine</span>
-                    </div>
-                    <h3 class="text-base font-bold text-white">Explainable Heuristics (R01-R30) & Payment Analysis</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Authored all 30 explainable heuristics with pre-compiled single-pass regexes to prevent ReDoS, UPI handle and GPay phone extractors, in-context evidence snippet extractors, and safety checklist generator.
-                    </p>
-                    <div class="text-[11px] font-mono text-amber-400 bg-slate-900 p-2 rounded-lg">
-                        com.studentshield.detection.rules<br>com.studentshield.detection.payment
+                <div class="flex items-start space-x-4 p-4 rounded-xl bg-amber-950/20 border border-amber-500/20">
+                    <span class="text-2xl flex-shrink-0">🎭</span>
+                    <div>
+                        <div class="font-bold text-white">Fake Company Impersonation</div>
+                        <p class="text-slate-400 text-xs mt-1 leading-relaxed">Scammers create websites like "tcs-careers-in.com" or "infosys-hr-recruitment.com" that look like real companies. The recruiter uses a Gmail pretending to be from TCS/Wipro/Google HR.</p>
                     </div>
                 </div>
-
-                <!-- Member 4 -->
-                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">Member 4 (Data / ML Scientist)</span>
-                        <span class="text-xs text-slate-500 font-mono">ML & Evaluation</span>
+                <div class="flex items-start space-x-4 p-4 rounded-xl bg-purple-950/20 border border-purple-500/20">
+                    <span class="text-2xl flex-shrink-0">🪪</span>
+                    <div>
+                        <div class="font-bold text-white">Aadhaar / PAN / OTP Theft</div>
+                        <p class="text-slate-400 text-xs mt-1 leading-relaxed">Scammers ask for color Aadhaar scans, PAN cards, bank passbooks, or net banking OTPs during the "verification" stage. This information is used for identity fraud or SIM swaps.</p>
                     </div>
-                    <h3 class="text-base font-bold text-white">Machine Learning Pipeline, Dataset & Scientific Benchmark</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Curated the 2,000 Indian sample dataset across the 5 threat archetypes, trained calibrated TF-IDF + Logistic Regression model, exported serialized weights for zero-dependency Java runtime, and executed the 4-way ablation study.
-                    </p>
-                    <div class="text-[11px] font-mono text-purple-400 bg-slate-900 p-2 rounded-lg">
-                        com.studentshield.detection.ml<br>scripts/curate_dataset.py<br>scripts/evaluate_ablation.py
+                </div>
+                <div class="flex items-start space-x-4 p-4 rounded-xl bg-teal-950/20 border border-teal-500/20">
+                    <span class="text-2xl flex-shrink-0">📜</span>
+                    <div>
+                        <div class="font-bold text-white">Fake Course &amp; Certificate Mills</div>
+                        <p class="text-slate-400 text-xs mt-1 leading-relaxed">Platforms offering "guaranteed placement" if you pay ₹5,000–₹20,000 for their "certification course". The certificate has no real value and the placement guarantee is never fulfilled.</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Mathematical Aggregation Formula Section -->
-        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
-            <h2 class="text-lg font-bold text-white flex items-center space-x-2">
-                <i class="fa-solid fa-square-root-variable text-emerald-400"></i>
-                <span>Deterministic Risk Aggregation & Calibration Formulas</span>
-            </h2>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
-                <div class="bg-slate-900 p-4 rounded-xl space-y-2 border border-slate-800">
-                    <div class="text-emerald-400 font-bold">1. Base Linear Combination</div>
-                    <div class="text-slate-300">
-                        S_raw = 0.25*S_ml + 0.35*S_rule + 0.20*S_domain + 0.20*S_pay
-                    </div>
-                    <div class="text-slate-500 text-[11px]">Normalized across 4 orthogonal detection tiers.</div>
-                </div>
-
-                <div class="bg-slate-900 p-4 rounded-xl space-y-2 border border-slate-800">
-                    <div class="text-rose-400 font-bold">2. Hard Critical Override</div>
-                    <div class="text-slate-300">
-                        S_final = max(S_raw, 75.0)
-                    </div>
-                    <div class="text-slate-500 text-[11px]">Triggered if upfront fee, UPI deposit, or OTP request is found.</div>
-                </div>
-
-                <div class="bg-slate-900 p-4 rounded-xl space-y-2 border border-slate-800">
-                    <div class="text-sky-400 font-bold">3. Credibility Dampener</div>
-                    <div class="text-slate-300">
-                        S_final = S_final * 0.60
-                    </div>
-                    <div class="text-slate-500 text-[11px]">Applied when domain has valid MX, &ge;2yr age, and no critical fees.</div>
-                </div>
-            </div>
+        <!-- CTA -->
+        <div class="text-center space-y-4">
+            <h2 class="text-xl font-bold text-white">Got a suspicious message right now?</h2>
+            <a href="/"
+               class="inline-flex items-center space-x-2 px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-base shadow-lg shadow-emerald-500/20 transition">
+                <i class="fa-solid fa-shield-virus"></i>
+                <span>Check It Now — Free</span>
+            </a>
         </div>
 
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-800 bg-slate-950 py-8 text-center text-xs text-slate-500">
-        <p>StudentShield Scientific Research &amp; Evaluation Suite &bull; IEEE Project Standards</p>
+    <footer class="border-t border-slate-800 bg-slate-950 py-8 text-center space-y-2">
+        <p class="text-xs text-slate-500">StudentShield — Free scam detection for Indian college students</p>
+        <p class="text-xs text-slate-600">Cyber Crime Helpline: <strong class="text-slate-400">1930</strong> &bull;
+            <a href="https://cybercrime.gov.in" target="_blank" class="text-sky-500 hover:underline">cybercrime.gov.in</a></p>
     </footer>
 
 </body>
