@@ -2,31 +2,35 @@
 
 ## Product intent & audience
 
-- Java 17 / Spring Boot / Maven app that scans messages/website offers (student-oriented: fees, certificates, ₹ amounts) and classifies scams.
+- Java 17 / Spring Boot / Maven app (StudentShield) that scans messages/website offers (student-oriented: fees, certificates, ₹ amounts) and classifies scams.
 - Verdicts: SAFE / UNVERIFIED / LIKELY_SCAM, from a 4-tier weighted scorer: ML 25%, rules 35%, domain checks 20%, payment engine 20%.
-- UI: result page renders four signal cards + rule evidence; new backend signals surface on scan page when added to saved scan and response. Also has Community Reports and research pages (untouched so far).
+- Pages: scanner (index), scan result, plus Community Reports and research pages (untouched).
 
 ## Brand personality & voice
 
-- Output copy is plain, safety-critical, and student-friendly; avoids alarming false positives (see negation fix rationale).
+- Plain, safety-critical, student-friendly copy; avoids alarming false positives (see negation fix rationale).
+- Honesty about uncertainty: unavailable checks labelled "unknown, not proof either way"; risk score explicitly labelled as an "illustrative risk index", not a probability.
 
 ## Visual design & UX direction
 
-- Server-rendered templates (Thymeleaf-style) showing per-signal status cards, e.g. threat-list status ("Not on threat list" / "Dangerous site — confirmed threat" / "Not checked") and rule evidence.
-- New backend checks are surfaced by adding them to the saved scan object and response DTO so the existing card layout picks them up.
+- Shared stylesheet at `src/main/resources/static/css/studentshield.css`, linked into index.html and scan-result.html. Identity: deep navy background, teal accents, clean typography; dashboard feel with consistent panels, subtle borders, improved spacing.
+- Includes responsive mobile navigation, accessible focus states, reduced-motion support.
+- Scan-result page is an evidence dashboard: verdict banner + risk index, four-signal breakdown, then evidence rows (Safe Browsing status, domain age, MX status, impersonation, free-hosting, recruiter email, payment findings) each labelled **Verified / Warning / High risk / Not checked / Source unavailable**, triggered rules with quoted evidence, verdict-specific recommended actions, and a limitations note.
+- Pattern for surfacing new backend signals: add them to the saved scan object and response DTO so the dashboard rows render.
 
 ## Decisions, constraints & rationale
 
-- Baseline before changes: 17 tests passing; after upgrade: 25 passing, app packages into a runnable jar.
-- Fixed defects: (1) four dead rules (R17, R18, R20, R23) matched placeholder tokens never injected from domain checks — now fire from real verification results; (2) no negation handling — shared negation detector wired into rule engine and payment engine, including optional-context wording ("optional certificate fee"); regression tests added.
-- Real integrations replaced guesses: Safe Browsing v4 `threatMatches:find` (v5 search rejected the key; v4 verified with a confirmed MALWARE match, 1-hour cache for quota), real DNS MX lookups, real RDAP domain-age via `DomainIntelligenceService`. Known corporate domains still count as valid MX when DNS probing fails.
-- Safety-critical invariant: a confirmed Safe Browsing threat forces maximum-risk verdict that no other factor can reduce.
-- API keys supplied by the user are wired in via application config; never store key values in memory or code artifacts.
-- Environment quirks: Maven Central rate-limits (429); use the Google Cloud mirror for dependencies. Browser preview can't run here — logic is test-verified only, not click-tested.
+- Baseline 17 tests passing; after upgrade 25 passing; app packages into a runnable jar.
+- Fixed defects: (1) four dead rules (R17, R18, R20, R23) matched placeholder tokens never injected from domain checks — now fire from real verification results; (2) no negation handling — shared negation detector wired into rule engine and payment engine, including optional-context wording; regression tests added.
+- Real integrations: Safe Browsing v4 `threatMatches:find` (v4 verified over v5; 1-hour cache for quota), real DNS MX lookups, real RDAP domain-age via `DomainIntelligenceService`. Known corporate domains still count as valid MX when DNS probing fails.
+- Safety-critical invariant: a confirmed Safe Browsing threat forces maximum-risk verdict no other factor can reduce.
+- New verification statuses (Safe Browsing, MX, domain age) are persisted with each scan so evidence remains visible on later result views.
+- API keys supplied by the user are wired via application config; never store key values in memory or code artifacts.
+- Environment quirks: Maven Central rate-limits (429) — use Google Cloud mirror for dependencies. No browser preview or live deployment in this environment; logic verified via tests only. Thymeleaf template JS string collisions required escaped characters — watch for this when editing templates.
 - Caching on Safe Browsing and RDAP/DNS lookups to avoid repeat queries.
 
 ## Open questions & assumptions
 
-- Gemini contextual analysis: key is configured but not wired into the scan pipeline; intended to run only on ambiguous payment requests — self-contained next step.
+- Gemini contextual analysis: key configured but not wired into the scan pipeline; intended for ambiguous payment requests only — self-contained next step.
 - Community Reports and research pages need review/upgrade eventually.
-- UI should be manually verified in a browser-capable environment since tests cover logic only.
+- Visual result of the new stylesheet/dashboard has not been browser-verified; manual check needed in a browser-capable environment. User asked for a working URL — no deployment exists yet; may need to set one up.

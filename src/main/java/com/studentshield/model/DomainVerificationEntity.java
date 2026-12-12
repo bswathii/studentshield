@@ -40,6 +40,18 @@ public class DomainVerificationEntity {
     @Column(name = "domain_risk_score")
     private double domainRiskScore;
 
+    @Column(name = "safe_browsing_status", length = 32)
+    private String safeBrowsingStatus;
+
+    @Column(name = "safe_browsing_threat_type", length = 64)
+    private String safeBrowsingThreatType;
+
+    @Column(name = "mx_status", length = 32)
+    private String mxStatus;
+
+    @Column(name = "rdap_status", length = 32)
+    private String rdapStatus;
+
     public DomainVerificationEntity() {
     }
 
@@ -117,5 +129,37 @@ public class DomainVerificationEntity {
 
     public void setDomainRiskScore(double domainRiskScore) {
         this.domainRiskScore = domainRiskScore;
+    }
+
+    public String getSafeBrowsingStatus() {
+        return safeBrowsingStatus;
+    }
+
+    public void setSafeBrowsingStatus(String safeBrowsingStatus) {
+        this.safeBrowsingStatus = safeBrowsingStatus;
+    }
+
+    public String getSafeBrowsingThreatType() {
+        return safeBrowsingThreatType;
+    }
+
+    public void setSafeBrowsingThreatType(String safeBrowsingThreatType) {
+        this.safeBrowsingThreatType = safeBrowsingThreatType;
+    }
+
+    public String getMxStatus() {
+        return mxStatus;
+    }
+
+    public void setMxStatus(String mxStatus) {
+        this.mxStatus = mxStatus;
+    }
+
+    public String getRdapStatus() {
+        return rdapStatus;
+    }
+
+    public void setRdapStatus(String rdapStatus) {
+        this.rdapStatus = rdapStatus;
     }
 }

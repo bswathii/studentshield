@@ -235,6 +235,10 @@ public class OpportunityAssessmentService {
         domainEntity.setTargetBrand(domainResult.targetBrand());
         domainEntity.setFreeHosting(domainResult.isFreeHosting());
         domainEntity.setDomainRiskScore(domainResult.domainRiskScore());
+        domainEntity.setSafeBrowsingStatus(domainResult.safeBrowsingStatus());
+        domainEntity.setSafeBrowsingThreatType(domainResult.safeBrowsingThreatType());
+        domainEntity.setMxStatus(domainResult.mxStatus());
+        domainEntity.setRdapStatus(domainResult.rdapStatus());
         scan.setDomainVerification(domainEntity);
 
         OpportunityScan savedScan = scanRepository.save(scan);

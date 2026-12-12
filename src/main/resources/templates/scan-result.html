@@ -3,454 +3,266 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudentShield — Scam Check Result</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>StudentShield — Scan Result</title>
+    <link rel="stylesheet" th:href="@{/css/studentshield.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans antialiased">
+<body class="ss-body">
 
-    <!-- Header -->
-    <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <a href="/" class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg">
-                    <i class="fa-solid fa-shield-halved text-white text-xl"></i>
-                </a>
-                <div>
-                    <a href="/" class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">StudentShield</a>
-                    <span class="text-xs ml-2 px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 font-medium">Check Result</span>
+<header class="ss-header">
+    <div class="ss-header-inner">
+        <a href="/" class="ss-brand">
+            <span class="ss-brand-mark"><i class="fa-solid fa-shield-halved"></i></span>
+            <span class="ss-brand-name">StudentShield</span>
+        </a>
+        <nav class="ss-nav" aria-label="Main navigation">
+            <a href="/"><i class="fa-solid fa-arrow-left"></i>&nbsp; Check another</a>
+            <a href="/community">Reported scams</a>
+        </nav>
+    </div>
+</header>
+
+<main class="ss-main">
+
+    <!-- VERDICT HERO -->
+    <section class="ss-panel"
+             th:classappend="${scan.verdict == 'SAFE'} ? ' is-safe' : (${scan.verdict == 'UNVERIFIED'} ? ' is-warn' : ' is-danger')">
+        <div class="ss-verdict">
+            <div class="ss-verdict-main">
+                <span class="ss-verdict-badge"
+                      th:classappend="${scan.verdict == 'SAFE'} ? ' ss-verdict-badge--safe' : (${scan.verdict == 'UNVERIFIED'} ? ' ss-verdict-badge--warn' : ' ss-verdict-badge--danger')">
+                    <i th:class="${scan.verdict == 'SAFE'} ? 'fa-solid fa-circle-check' : (${scan.verdict == 'UNVERIFIED'} ? 'fa-solid fa-triangle-exclamation' : 'fa-solid fa-circle-xmark')"></i>
+                    <span th:if="${scan.verdict == 'SAFE'}">Looks legitimate</span>
+                    <span th:if="${scan.verdict == 'UNVERIFIED'}">Needs caution — not fully verified</span>
+                    <span th:unless="${scan.verdict == 'SAFE' or scan.verdict == 'UNVERIFIED'}">High danger — likely a scam</span>
+                </span>
+                <h1 class="ss-verdict-title" th:text="${scan.companyName != null ? scan.companyName : 'This opportunity'}">Company</h1>
+                <p class="ss-verdict-text" th:text="${scan.verdictDescription}">Description</p>
+
+                <div class="ss-verdict-meta">
+                    <span th:if="${scan.recruiterEmail}"><i class="fa-solid fa-envelope"></i> <span th:text="${scan.recruiterEmail}"></span></span>
+                    <span th:if="${scan.opportunityUrl}"><i class="fa-solid fa-globe"></i> <span th:text="${scan.opportunityUrl}"></span></span>
+                    <span><i class="fa-solid fa-clock"></i> <span th:text="${#temporals.format(scan.createdAt, 'dd MMM yyyy, HH:mm')}"></span></span>
                 </div>
             </div>
-            <nav class="flex items-center space-x-6 text-sm font-medium">
-                <a href="/" class="text-emerald-400 hover:text-emerald-300 transition flex items-center space-x-1">
-                    <i class="fa-solid fa-arrow-left text-xs"></i>
-                    <span>Check Another</span>
-                </a>
-                <a href="/community" class="text-slate-400 hover:text-white transition">Reported Scams</a>
-            </nav>
-        </div>
-    </header>
 
-    <main class="flex-grow max-w-6xl mx-auto px-4 py-10 w-full space-y-8">
-
-        <!-- ══════════════ MAIN VERDICT CARD ══════════════ -->
-        <div th:class="${scan.verdict == 'SAFE'
-                ? 'bg-slate-950 border-2 border-emerald-500/40 rounded-2xl p-6 sm:p-8 shadow-2xl'
-                : (scan.verdict == 'UNVERIFIED'
-                   ? 'bg-slate-950 border-2 border-amber-500/40 rounded-2xl p-6 sm:p-8 shadow-2xl'
-                   : 'bg-slate-950 border-2 border-rose-500/50 rounded-2xl p-6 sm:p-8 shadow-2xl')}">
-
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-
-                <!-- Left: Verdict -->
-                <div class="space-y-4 max-w-2xl">
-
-                    <!-- SAFE -->
-                    <div th:if="${scan.verdict == 'SAFE'}">
-                        <div class="flex items-center space-x-3 mb-3">
-                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 flex items-center justify-center">
-                                <i class="fa-solid fa-circle-check text-emerald-400 text-2xl"></i>
-                            </div>
-                            <div>
-                                <div class="text-xs font-bold text-emerald-400 uppercase tracking-widest">✅ Looks Legitimate</div>
-                                <h2 class="text-2xl font-black text-white" th:text="${scan.companyName}">Company</h2>
-                            </div>
-                        </div>
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            Our checks found no major red flags. This opportunity looks like a genuine posting — but always stay alert and never pay any deposit before you start work.
-                        </p>
-                    </div>
-
-                    <!-- UNVERIFIED -->
-                    <div th:if="${scan.verdict == 'UNVERIFIED'}">
-                        <div class="flex items-center space-x-3 mb-3">
-                            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 flex items-center justify-center">
-                                <i class="fa-solid fa-triangle-exclamation text-amber-400 text-2xl"></i>
-                            </div>
-                            <div>
-                                <div class="text-xs font-bold text-amber-400 uppercase tracking-widest">⚠️ Needs Caution — Not Fully Verified</div>
-                                <h2 class="text-2xl font-black text-white" th:text="${scan.companyName}">Company</h2>
-                            </div>
-                        </div>
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            We didn't find direct scam patterns, but some things look informal or unverified (e.g. Gmail recruiter, new website, or missing interview details). Do your own checks before trusting this.
-                        </p>
-                    </div>
-
-                    <!-- LIKELY_SCAM -->
-                    <div th:if="${scan.verdict == 'LIKELY_SCAM'}">
-                        <div class="flex items-center space-x-3 mb-3">
-                            <div class="w-12 h-12 rounded-2xl bg-rose-500/20 flex items-center justify-center animate-pulse">
-                                <i class="fa-solid fa-circle-xmark text-rose-400 text-2xl"></i>
-                            </div>
-                            <div>
-                                <div class="text-xs font-bold text-rose-400 uppercase tracking-widest">🚨 High Danger — Likely a Scam</div>
-                                <h2 class="text-2xl font-black text-white" th:text="${scan.companyName}">Company</h2>
-                            </div>
-                        </div>
-                        <p class="text-rose-200/90 text-sm leading-relaxed font-medium">
-                            Multiple fraud signals were detected. This is consistent with known Indian internship/job scams. <strong>Do NOT send any money or share personal documents.</strong>
-                        </p>
-                    </div>
-
-                    <!-- Meta info row -->
-                    <div class="flex flex-wrap gap-3 text-xs text-slate-500 pt-2 border-t border-slate-800">
-                        <span th:if="${scan.recruiterEmail}">
-                            <i class="fa-solid fa-envelope mr-1"></i>
-                            <span th:text="${scan.recruiterEmail}"></span>
-                        </span>
-                        <span th:if="${scan.opportunityUrl}">
-                            <i class="fa-solid fa-globe mr-1"></i>
-                            <span th:text="${scan.opportunityUrl}"></span>
-                        </span>
-                        <span>
-                            <i class="fa-solid fa-clock mr-1"></i>
-                            <span th:text="${#temporals.format(scan.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Right: Score Meter -->
-                <div class="flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-900 border border-slate-800 min-w-[180px] text-center">
-                    <div class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1">Scam Risk Level</div>
-                    <div class="text-6xl font-black tracking-tight my-2"
-                         th:class="${scan.compositeRisk < 30 ? 'text-emerald-400' : (scan.compositeRisk < 60 ? 'text-amber-400' : 'text-rose-500')}"
-                         th:text="${scan.compositeRisk}">88</div>
-                    <div class="text-xs text-slate-500 font-medium">out of 100</div>
-                    <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden mt-3">
-                        <div class="h-full rounded-full transition-all"
-                             th:class="${scan.compositeRisk < 30 ? 'bg-emerald-400' : (scan.compositeRisk < 60 ? 'bg-amber-400' : 'bg-rose-500')}"
-                             th:style="'width: ' + ${scan.compositeRisk} + '%;'"></div>
-                    </div>
-                    <div class="text-xs mt-2 font-bold"
-                         th:class="${scan.compositeRisk < 30 ? 'text-emerald-400' : (scan.compositeRisk < 60 ? 'text-amber-400' : 'text-rose-400')}"
-                         th:text="${scan.compositeRisk < 30 ? 'LOW RISK' : (scan.compositeRisk < 60 ? 'MODERATE RISK' : 'HIGH RISK')}">HIGH RISK</div>
-                </div>
+            <div class="ss-gauge" role="img"
+                 th:aria-label="'Illustrative risk index ' + ${scan.compositeRisk} + ' out of 100'">
+                <div class="ss-gauge-caption">Illustrative risk index</div>
+                <div class="ss-gauge-value" th:text="${#numbers.formatDecimal(scan.compositeRisk, 1, 1)}">0.0</div>
+                <div class="ss-gauge-bar"><div class="ss-gauge-fill" th:style="'width:' + ${scan.compositeRisk} + '%'"></div></div>
+                <div class="ss-gauge-caption">Not a fraud probability</div>
             </div>
         </div>
+    </section>
 
-        <!-- ══════════════ EMERGENCY BOX (scam only) ══════════════ -->
-        <div th:if="${scan.verdict == 'LIKELY_SCAM'}"
-             class="bg-rose-950/40 border-2 border-rose-500/50 rounded-2xl p-5 flex items-start space-x-4">
-            <div class="w-10 h-10 rounded-xl bg-rose-500/20 flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-phone text-rose-400 text-lg"></i>
-            </div>
-            <div>
-                <div class="font-black text-rose-300 text-base mb-1">Already sent money or shared documents?</div>
-                <p class="text-rose-200/80 text-sm leading-relaxed">
-                    Call the <strong class="text-white">National Cyber Crime Helpline</strong> immediately:
-                    <strong class="text-rose-300 text-lg ml-1">1930</strong>
-                    <span class="text-slate-400 ml-2 text-xs">(free, 24×7)</span>
-                </p>
-                <p class="text-xs text-slate-400 mt-1.5">
-                    Or file online at
-                    <a href="https://cybercrime.gov.in" target="_blank" class="text-sky-400 underline hover:text-sky-300">cybercrime.gov.in</a>.
-                    Save all screenshots, UPI transaction IDs, and phone numbers as evidence before reporting.
-                </p>
-            </div>
-        </div>
-
-        <!-- ══════════════ 4-SIGNAL BREAKDOWN ══════════════ -->
+    <!-- EMERGENCY BOX -->
+    <section class="ss-emergency" th:unless="${scan.verdict == 'SAFE' or scan.verdict == 'UNVERIFIED'}">
+        <i class="fa-solid fa-phone" style="color: var(--rose-400); font-size: 1.2rem; margin-top: 2px;"></i>
         <div>
-            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">How we checked it — 4 signal breakdown</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <strong>Already sent money or shared documents?</strong>
+            Call the National Cyber Crime Helpline <strong>1930</strong> (free, 24×7)
+            or file a report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" style="color: var(--sky-400);">cybercrime.gov.in</a>.
+            Keep all screenshots, UPI transaction IDs and phone numbers as evidence.
+        </div>
+    </section>
 
-                <!-- Signal 1: AI Message Reading -->
-                <div class="bg-slate-950 border border-slate-800 p-5 rounded-2xl space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-400">AI Message Analysis</span>
-                        <i class="fa-solid fa-brain text-purple-400"></i>
+    <!-- FOUR-SIGNAL BREAKDOWN -->
+    <section aria-labelledby="signals-title">
+        <h2 id="signals-title" class="ss-eyebrow">How this was checked</h2>
+        <div class="ss-grid-4">
+            <div class="ss-signal">
+                <div class="ss-signal-head"><span class="ss-signal-label">AI message analysis</span><i class="fa-solid fa-brain" style="color: var(--teal-300);"></i></div>
+                <div class="ss-signal-value" th:text="${#numbers.formatDecimal(scan.mlScore, 1, 1)} + '%'">0%</div>
+                <div class="ss-signal-note">How similar the wording is to known scam messages.</div>
+                <div class="ss-meter"><div class="ss-meter-fill" style="background: var(--teal-400);" th:style="'width:' + ${scan.mlScore} + '%'"></div></div>
+            </div>
+            <div class="ss-signal">
+                <div class="ss-signal-head"><span class="ss-signal-label">Fraud tactics triggered</span><i class="fa-solid fa-flag" style="color: var(--rose-400);"></i></div>
+                <div class="ss-signal-value" th:text="${scan.ruleScore} + '/100'">0/100</div>
+                <div class="ss-signal-note">Specific scam patterns found in the message.</div>
+                <div class="ss-meter"><div class="ss-meter-fill" style="background: var(--rose-400);" th:style="'width:' + ${scan.ruleScore} + '%'"></div></div>
+            </div>
+            <div class="ss-signal">
+                <div class="ss-signal-head"><span class="ss-signal-label">Website &amp; company check</span><i class="fa-solid fa-globe" style="color: var(--sky-400);"></i></div>
+                <div class="ss-signal-value" th:text="${scan.domainScore} + '/100'">0/100</div>
+                <div class="ss-signal-note">Registration records, mail setup, impersonation.</div>
+                <div class="ss-meter"><div class="ss-meter-fill" style="background: var(--sky-400);" th:style="'width:' + ${scan.domainScore} + '%'"></div></div>
+            </div>
+            <div class="ss-signal">
+                <div class="ss-signal-head"><span class="ss-signal-label">Payment demand check</span><i class="fa-solid fa-indian-rupee-sign" style="color: var(--amber-400);"></i></div>
+                <div class="ss-signal-value" th:text="${scan.paymentScore} + '/100'">0/100</div>
+                <div class="ss-signal-note">UPI handles, personal payment numbers, crypto.</div>
+                <div class="ss-meter"><div class="ss-meter-fill" style="background: var(--amber-400);" th:style="'width:' + ${scan.paymentScore} + '%'"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVIDENCE DASHBOARD -->
+    <section class="ss-panel" aria-labelledby="evidence-title" th:if="${scan.domainVerification != null}">
+        <div style="margin-bottom: 16px;">
+            <h2 id="evidence-title" class="ss-panel-title"><i class="fa-solid fa-clipboard-check" style="color: var(--teal-300);"></i> Verification evidence</h2>
+            <p class="ss-panel-sub">What was checked, when it was checked, and where the information came from.</p>
+        </div>
+
+        <div class="ss-grid-2">
+            <div>
+                <h3 class="ss-eyebrow">Website &amp; domain</h3>
+                <div class="ss-evidence-list">
+                    <div class="ss-evidence-row">
+                        <span class="ss-evidence-key">Domain checked</span>
+                        <span class="ss-pill ss-pill--muted" th:text="${scan.domainVerification.domainName}">domain</span>
                     </div>
-                    <div class="text-3xl font-black text-white" th:text="${#numbers.formatDecimal(scan.mlScore, 1, 1)} + '%'">82%</div>
-                    <div class="text-xs text-slate-400">How suspicious does the wording sound compared to known scam messages?</div>
-                    <div class="w-full bg-slate-800 h-1.5 rounded-full">
-                        <div class="h-full bg-purple-500 rounded-full" th:style="'width: ' + ${scan.mlScore} + '%;'"></div>
+                    <div class="ss-evidence-row">
+                        <span class="ss-evidence-key">Google Safe Browsing threat list</span>
+                        <span th:if="${scan.domainVerification.safeBrowsingStatus == 'MATCH'}" class="ss-pill ss-pill--bad">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Dangerous site
+                            <span th:if="${scan.domainVerification.safeBrowsingThreatType}" th:text="' (' + ${scan.domainVerification.safeBrowsingThreatType} + ')'"></span>
+                        </span>
+                        <span th:if="${scan.domainVerification.safeBrowsingStatus == 'NO_MATCH'}" class="ss-pill ss-pill--good"><i class="fa-solid fa-check"></i> Not on threat list</span>
+                        <span th:if="${scan.domainVerification.safeBrowsingStatus == 'UNAVAILABLE' or scan.domainVerification.safeBrowsingStatus == 'ERROR'}" class="ss-pill ss-pill--warn">Source unavailable</span>
+                        <span th:if="${scan.domainVerification.safeBrowsingStatus == null or scan.domainVerification.safeBrowsingStatus == 'NOT_CHECKED'}" class="ss-pill ss-pill--muted">Not checked</span>
+                    </div>
+                    <div class="ss-evidence-row">
+                        <span class="ss-evidence-key">Domain age (official registration record)</span>
+                        <span th:if="${scan.domainVerification.rdapStatus == 'OK'}"
+                              th:class="${scan.domainVerification.domainAgeDays >= 365 ? 'ss-pill ss-pill--good' : (scan.domainVerification.domainAgeDays >= 90 ? 'ss-pill ss-pill--warn' : 'ss-pill ss-pill--bad')}"
+                              th:text="${scan.domainVerification.domainAgeDays < 45 ? 'Very new — ' + scan.domainVerification.domainAgeDays + ' days' : scan.domainVerification.domainAgeDays + ' days old'}">age</span>
+                        <span th:if="${scan.domainVerification.rdapStatus == 'NO_RECORD'}" class="ss-pill ss-pill--warn">No registration record</span>
+                        <span th:if="${scan.domainVerification.rdapStatus == null or scan.domainVerification.rdapStatus == 'UNAVAILABLE' or scan.domainVerification.rdapStatus == 'ERROR' or scan.domainVerification.rdapStatus == 'NOT_CHECKED'}" class="ss-pill ss-pill--muted">Source unavailable</span>
+                    </div>
+                    <div class="ss-evidence-row">
+                        <span class="ss-evidence-key">Mail setup (MX records)</span>
+                        <span th:if="${scan.domainVerification.mxStatus == 'HAS_MX' or (scan.domainVerification.mxStatus == null and scan.domainVerification.hasValidMx)}" class="ss-pill ss-pill--good"><i class="fa-solid fa-check"></i> Can receive mail</span>
+                        <span th:if="${scan.domainVerification.mxStatus == 'NO_MX'}" class="ss-pill ss-pill--bad">No mail records — suspicious</span>
+                        <span th:if="${scan.domainVerification.mxStatus == 'UNKNOWN'}" class="ss-pill ss-pill--muted">Lookup failed — unknown</span>
+                    </div>
+                    <div class="ss-evidence-row">
+                        <span class="ss-evidence-key">Fake company website?</span>
+                        <span th:if="${scan.domainVerification.lookalike}" class="ss-pill ss-pill--bad">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Impersonating <span th:text="${scan.domainVerification.targetBrand}"></span>
+                        </span>
+                        <span th:unless="${scan.domainVerification.lookalike}" class="ss-pill ss-pill--good"><i class="fa-solid fa-check"></i> Looks clean</span>
+                    </div>
+                    <div class="ss-evidence-row">
+                        <span class="ss-evidence-key">Free hosting / link shortener?</span>
+                        <span th:if="${scan.domainVerification.freeHosting}" class="ss-pill ss-pill--warn">Yes — free hosting</span>
+                        <span th:unless="${scan.domainVerification.freeHosting}" class="ss-pill ss-pill--good"><i class="fa-solid fa-check"></i> No</span>
                     </div>
                 </div>
+            </div>
 
-                <!-- Signal 2: Scam Red Flags -->
-                <div class="bg-slate-950 border border-slate-800 p-5 rounded-2xl space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-400">Scam Red Flags Triggered</span>
-                        <i class="fa-solid fa-flag text-rose-400"></i>
+            <div>
+                <h3 class="ss-eyebrow">Recruiter &amp; payment</h3>
+                <div class="ss-evidence-list">
+                    <div class="ss-evidence-row">
+                        <span class="ss-evidence-key">Recruiter email domain</span>
+                        <span th:if="${scan.recruiterEmail == null}" class="ss-pill ss-pill--muted">Not provided</span>
+                        <span th:if="${scan.recruiterEmail != null and not #strings.contains(scan.recruiterEmail, '@gmail') and not #strings.contains(scan.recruiterEmail, '@yahoo') and not #strings.contains(scan.recruiterEmail, '@hotmail') and not #strings.contains(scan.recruiterEmail, '@outlook')}" class="ss-pill ss-pill--good"><i class="fa-solid fa-check"></i> Company-like domain</span>
+                        <span th:if="${scan.recruiterEmail != null and (#strings.contains(scan.recruiterEmail, '@gmail') or #strings.contains(scan.recruiterEmail, '@yahoo') or #strings.contains(scan.recruiterEmail, '@hotmail') or #strings.contains(scan.recruiterEmail, '@outlook'))}" class="ss-pill ss-pill--warn">Personal / free email</span>
                     </div>
-                    <div class="text-3xl font-black text-white" th:text="${scan.ruleScore} + '/100'">95/100</div>
-                    <div class="text-xs text-slate-400">Score from specific fraud tactics found in the message text.</div>
-                    <div class="w-full bg-slate-800 h-1.5 rounded-full">
-                        <div class="h-full bg-rose-500 rounded-full" th:style="'width: ' + ${scan.ruleScore} + '%;'"></div>
+                    <div class="ss-evidence-row">
+                        <span class="ss-evidence-key">Money / deposit asked before joining?</span>
+                        <span th:if="${scan.paymentScore >= 50}" class="ss-pill ss-pill--bad"><i class="fa-solid fa-xmark"></i> Yes — red flag</span>
+                        <span th:if="${scan.paymentScore > 0 and scan.paymentScore < 50}" class="ss-pill ss-pill--warn">Possibly — check details</span>
+                        <span th:if="${scan.paymentScore == 0}" class="ss-pill ss-pill--good"><i class="fa-solid fa-check"></i> Not detected</span>
                     </div>
-                </div>
-
-                <!-- Signal 3: Website / Company Check -->
-                <div class="bg-slate-950 border border-slate-800 p-5 rounded-2xl space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-400">Website &amp; Company Check</span>
-                        <i class="fa-solid fa-globe text-sky-400"></i>
+                    <div class="ss-evidence-row">
+                        <span class="ss-evidence-key">UPI handles / payment channels found</span>
+                        <span class="ss-pill ss-pill--muted" th:text="${scan.paymentScore > 0 ? 'See triggered rules below' : 'None found'}">None</span>
                     </div>
-                    <div class="text-3xl font-black text-white" th:text="${scan.domainScore} + '/100'">85/100</div>
-                    <div class="text-xs text-slate-400">Is the website real? Is the email from an official company domain?</div>
-                    <div class="w-full bg-slate-800 h-1.5 rounded-full">
-                        <div class="h-full bg-sky-500 rounded-full" th:style="'width: ' + ${scan.domainScore} + '%;'"></div>
+                    <div class="ss-evidence-row">
+                        <span class="ss-evidence-key">Proper interview / assessment process?</span>
+                        <span th:if="${scan.compositeRisk < 30}" class="ss-pill ss-pill--good">Likely yes</span>
+                        <span th:if="${scan.compositeRisk >= 30}" class="ss-pill ss-pill--muted">Not confirmed — verify yourself</span>
                     </div>
-                </div>
-
-                <!-- Signal 4: Payment Demand Check -->
-                <div class="bg-slate-950 border border-slate-800 p-5 rounded-2xl space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-400">Payment Demand Check</span>
-                        <i class="fa-solid fa-indian-rupee-sign text-amber-400"></i>
-                    </div>
-                    <div class="text-3xl font-black text-white" th:text="${scan.paymentScore} + '/100'">92/100</div>
-                    <div class="text-xs text-slate-400">Were UPI IDs, personal phone numbers, or crypto wallet addresses found?</div>
-                    <div class="w-full bg-slate-800 h-1.5 rounded-full">
-                        <div class="h-full bg-amber-500 rounded-full" th:style="'width: ' + ${scan.paymentScore} + '%;'"></div>
+                    <div class="ss-evidence-row">
+                        <span class="ss-evidence-key">Website established (older than 6 months)?</span>
+                        <span th:if="${scan.domainVerification.domainAgeDays >= 180}" class="ss-pill ss-pill--good"><i class="fa-solid fa-check"></i> Yes</span>
+                        <span th:if="${scan.domainVerification.domainAgeDays < 180}" class="ss-pill ss-pill--warn">No / unknown</span>
                     </div>
                 </div>
             </div>
         </div>
+    </section>
 
-        <!-- ══════════════ RED FLAGS FOUND (Triggered Rules) ══════════════ -->
-        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl">
-            <div class="flex items-center justify-between flex-wrap gap-3">
-                <div>
-                    <h3 class="text-lg font-bold text-white flex items-center space-x-2">
-                        <i class="fa-solid fa-flag text-rose-400"></i>
-                        <span>Specific Fraud Traps Detected</span>
-                    </h3>
-                    <p class="text-xs text-slate-400 mt-1">Each item shows the exact phrase from your message that triggered a warning.</p>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-slate-800 text-xs font-semibold text-slate-300"
-                      th:text="${#lists.size(scan.triggeredRules) + (scan.triggeredRules.isEmpty() ? ' traps found' : ' traps found')}">0 traps found</span>
-            </div>
+    <!-- TRIGGERED RULES -->
+    <section class="ss-panel" aria-labelledby="rules-title">
+        <h2 id="rules-title" class="ss-panel-title"><i class="fa-solid fa-flag" style="color: var(--rose-400);"></i> Specific fraud traps detected</h2>
+        <p class="ss-panel-sub" style="margin-bottom: 16px;">Each item shows the exact phrase from your message that triggered a warning.</p>
 
-            <!-- No flags -->
-            <div th:if="${#lists.isEmpty(scan.triggeredRules)}"
-                 class="py-8 text-center bg-slate-900/50 rounded-xl">
-                <i class="fa-solid fa-shield-check text-3xl text-emerald-400 mb-2 block"></i>
-                <div class="text-sm font-bold text-emerald-300 mb-1">No specific fraud patterns detected</div>
-                <p class="text-xs text-slate-500">The message doesn't contain the classic phrases used by scammers to demand money, documents, or task payments.</p>
-            </div>
+        <div th:if="${#lists.isEmpty(scan.triggeredRules)}" style="text-align: center; padding: 24px; background: rgba(52, 211, 153, 0.06); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 12px;">
+            <i class="fa-solid fa-shield-halved" style="color: var(--emerald-400); font-size: 1.6rem; margin-bottom: 8px;"></i>
+            <div style="font-weight: 700; color: var(--emerald-400);">No specific fraud patterns detected</div>
+            <div style="font-size: 0.82rem; color: var(--text-400);">The message doesn't contain the classic phrases used by scammers.</div>
+        </div>
 
-            <!-- Rules table -->
-            <div th:if="${not #lists.isEmpty(scan.triggeredRules)}" class="space-y-3">
-                <div th:each="rule : ${scan.triggeredRules}"
-                     th:class="${rule.severity == 'CRITICAL'
-                                 ? 'flex items-start space-x-4 p-4 rounded-xl bg-rose-950/30 border border-rose-500/30'
-                                 : (rule.severity == 'HIGH'
-                                    ? 'flex items-start space-x-4 p-4 rounded-xl bg-amber-950/30 border border-amber-500/30'
-                                    : 'flex items-start space-x-4 p-4 rounded-xl bg-slate-900 border border-slate-800')}">
-                    <div class="flex-shrink-0 mt-0.5">
-                        <span th:class="${rule.severity == 'CRITICAL'
-                                          ? 'inline-flex items-center justify-center w-7 h-7 rounded-full bg-rose-500/20 text-rose-400 text-xs font-black'
-                                          : (rule.severity == 'HIGH'
-                                             ? 'inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500/20 text-amber-400 text-xs font-black'
-                                             : 'inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-800 text-slate-400 text-xs font-black')}">
-                            <i th:class="${rule.severity == 'CRITICAL' ? 'fa-solid fa-xmark' : (rule.severity == 'HIGH' ? 'fa-solid fa-exclamation' : 'fa-solid fa-info')}"></i>
-                        </span>
+        <div th:unless="${#lists.isEmpty(scan.triggeredRules)}">
+            <div class="ss-rule" th:each="rule : ${scan.triggeredRules}"
+                 th:classappend="${rule.severity == 'CRITICAL'} ? ' ss-rule--critical' : (${rule.severity == 'HIGH'} ? ' ss-rule--high' : ' ')"> 
+                <div style="flex: 1; min-width: 0;">
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <span class="ss-rule-name" th:text="${rule.ruleName}">Rule</span>
+                        <span class="ss-pill"
+                              th:classappend="${rule.severity == 'CRITICAL'} ? ' ss-pill--bad' : (${rule.severity == 'HIGH'} ? ' ss-pill--warn' : ' ss-pill--muted')"
+                              th:text="${rule.severity}">severity</span>
                     </div>
-                    <div class="flex-grow min-w-0">
-                        <div class="flex items-center flex-wrap gap-2 mb-1">
-                            <span class="font-bold text-sm text-white" th:text="${rule.ruleName}">Rule Name</span>
-                            <span th:class="${rule.severity == 'CRITICAL'
-                                              ? 'px-2 py-0.5 rounded text-[10px] font-black bg-rose-500/20 text-rose-400 border border-rose-500/30'
-                                              : (rule.severity == 'HIGH'
-                                                 ? 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                                                 : 'px-2 py-0.5 rounded text-[10px] font-medium bg-slate-800 text-slate-400')}"
-                                  th:text="${rule.severity == 'CRITICAL' ? '🔴 Critical' : (rule.severity == 'HIGH' ? '🟠 High' : '🟡 Medium')}">CRITICAL</span>
-                        </div>
-                        <div th:if="${rule.evidenceSnippet}" class="text-xs text-rose-200/70 italic bg-slate-900/60 rounded-lg px-3 py-2 mt-1 font-mono">
-                            "<span th:text="${rule.evidenceSnippet}">evidence...</span>"
-                        </div>
-                    </div>
+                    <div th:if="${rule.evidenceSnippet}" class="ss-rule-snippet"
+                         th:text="'“' + ${rule.evidenceSnippet} + '”'">snippet</div>
                 </div>
             </div>
         </div>
+    </section>
 
-        <!-- ══════════════ WEBSITE & COMPANY DETAILS ══════════════ -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- RECOMMENDED ACTIONS -->
+    <section class="ss-panel" aria-labelledby="actions-title">
+        <h2 id="actions-title" class="ss-panel-title"><i class="fa-solid fa-lightbulb" style="color: var(--teal-300);"></i> What you should do next</h2>
+        <p class="ss-panel-sub" style="margin-bottom: 16px;">Recommendations depend on the checks above.</p>
 
-            <!-- Domain / Website -->
-            <div th:if="${scan.domainVerification != null}" class="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
-                <h3 class="text-base font-bold text-white flex items-center space-x-2">
-                    <i class="fa-solid fa-globe text-sky-400"></i>
-                    <span>Website &amp; Company Authenticity</span>
-                </h3>
-                <div class="space-y-3 text-sm">
-                    <div class="flex justify-between items-center py-2.5 border-b border-slate-800">
-                        <span class="text-slate-400">Domain checked</span>
-                        <span class="font-mono font-bold text-white" th:text="${scan.domainVerification.domainName}">domain.com</span>
-                    </div>
-                    <div class="flex justify-between items-center py-2.5 border-b border-slate-800">
-                        <span class="text-slate-400">Website age (estimated)</span>
-                        <span class="font-bold"
-                              th:class="${scan.domainVerification.domainAgeDays >= 365 ? 'text-emerald-400' : (scan.domainVerification.domainAgeDays >= 90 ? 'text-amber-400' : 'text-rose-400')}"
-                              th:text="${scan.domainVerification.domainAgeDays < 30 ? 'Very new (under 1 month) ⚠️'
-                                       : (scan.domainVerification.domainAgeDays < 180 ? 'New (under 6 months) ⚠️'
-                                       : (scan.domainVerification.domainAgeDays < 365 ? 'Under 1 year'
-                                       : scan.domainVerification.domainAgeDays + ' days old ✓'))}">730 days</span>
-                    </div>
-                    <div class="flex justify-between items-center py-2.5 border-b border-slate-800">
-                        <span class="text-slate-400">Can receive emails (MX records)</span>
-                        <span th:class="${scan.domainVerification.hasValidMx ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}"
-                              th:text="${scan.domainVerification.hasValidMx ? '✓ Yes' : '✗ No — suspicious'}">Yes</span>
-                    </div>
-                    <div class="flex justify-between items-center py-2.5 border-b border-slate-800">
-                        <span class="text-slate-400">Google Safe Browsing check</span>
-                        <span th:if="${scan.safeBrowsingStatus == 'MATCH'}" class="text-rose-400 font-bold">🚨 Dangerous site — confirmed threat</span>
-                        <span th:if="${scan.safeBrowsingStatus == 'NO_MATCH'}" class="text-emerald-400 font-bold">✓ Not on threat list</span>
-                        <span th:if="${scan.safeBrowsingStatus == 'NOT_CHECKED' or scan.safeBrowsingStatus == null}" class="text-slate-500">Not checked</span>
-                        <span th:if="${scan.safeBrowsingStatus == 'UNAVAILABLE' or scan.safeBrowsingStatus == 'ERROR'}" class="text-amber-400">Source unavailable</span>
-                    </div>
-                    <div class="flex justify-between items-center py-2.5 border-b border-slate-800">
-                        <span class="text-slate-400">Domain registration record (RDAP)</span>
-                        <span th:if="${scan.rdapStatus == 'OK'}" class="text-emerald-400 font-bold">✓ Verified</span>
-                        <span th:if="${scan.rdapStatus == 'NO_RECORD'}" class="text-amber-400 font-bold">⚠ No registration record</span>
-                        <span th:if="${scan.rdapStatus == 'UNAVAILABLE' or scan.rdapStatus == 'ERROR' or scan.rdapStatus == 'NOT_CHECKED' or scan.rdapStatus == null}" class="text-slate-500">Unavailable</span>
-                    </div>
-                    <div class="flex justify-between items-center py-2.5 border-b border-slate-800">
-                        <span class="text-slate-400">Fake company website?</span>
-                        <span th:class="${scan.domainVerification.isLookalike ? 'text-rose-400 font-bold' : 'text-emerald-400 font-bold'}"
-                              th:text="${scan.domainVerification.isLookalike ? '🚨 YES — impersonating ' + scan.domainVerification.targetBrand : '✓ Looks clean'}">Clean</span>
-                    </div>
-                    <div class="flex justify-between items-center py-2.5">
-                        <span class="text-slate-400">Free website (blogspot / wix / etc.)?</span>
-                        <span th:class="${scan.domainVerification.isFreeHosting ? 'text-amber-400 font-bold' : 'text-emerald-400 font-bold'}"
-                              th:text="${scan.domainVerification.isFreeHosting ? '⚠️ Yes — free hosting' : '✓ Paid custom domain'}">No</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quick Safety Checklist -->
-            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
-                <h3 class="text-base font-bold text-white flex items-center space-x-2">
-                    <i class="fa-solid fa-list-check text-emerald-400"></i>
-                    <span>Quick Safety Checklist</span>
-                </h3>
-                <div class="space-y-3 text-sm">
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800">
-                        <span class="text-slate-300">Did they ask for money / deposit before joining?</span>
-                        <span th:if="${scan.compositeRisk >= 60}"
-                              class="ml-2 flex-shrink-0 px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 font-bold text-xs flex items-center space-x-1">
-                            <i class="fa-solid fa-xmark"></i><span>Yes — Red flag!</span>
-                        </span>
-                        <span th:if="${scan.compositeRisk < 60}"
-                              class="ml-2 flex-shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center space-x-1">
-                            <i class="fa-solid fa-check"></i><span>Not detected</span>
-                        </span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800">
-                        <span class="text-slate-300">Was there a proper interview / assessment?</span>
-                        <span th:if="${scan.compositeRisk < 30}"
-                              class="ml-2 flex-shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center space-x-1">
-                            <i class="fa-solid fa-check"></i><span>Likely yes</span>
-                        </span>
-                        <span th:if="${scan.compositeRisk >= 30}"
-                              class="ml-2 flex-shrink-0 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 font-bold text-xs flex items-center space-x-1">
-                            <i class="fa-solid fa-question"></i><span>Unclear — verify</span>
-                        </span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800">
-                        <span class="text-slate-300">Is the recruiter's email from an official company domain?</span>
-                        <span th:if="${scan.recruiterEmail != null and not #strings.contains(scan.recruiterEmail, '@gmail') and not #strings.contains(scan.recruiterEmail, '@yahoo') and not #strings.contains(scan.recruiterEmail, '@hotmail') and not #strings.contains(scan.recruiterEmail, '@outlook')}"
-                              class="ml-2 flex-shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center space-x-1">
-                            <i class="fa-solid fa-check"></i><span>Yes</span>
-                        </span>
-                        <span th:if="${scan.recruiterEmail == null or #strings.contains(scan.recruiterEmail, '@gmail') or #strings.contains(scan.recruiterEmail, '@yahoo') or #strings.contains(scan.recruiterEmail, '@hotmail') or #strings.contains(scan.recruiterEmail, '@outlook')}"
-                              class="ml-2 flex-shrink-0 px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 font-bold text-xs flex items-center space-x-1">
-                            <i class="fa-solid fa-xmark"></i><span>No — personal email</span>
-                        </span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800">
-                        <span class="text-slate-300">Is the company website established (older than 6 months)?</span>
-                        <span th:if="${scan.domainVerification != null and scan.domainVerification.domainAgeDays >= 180}"
-                              class="ml-2 flex-shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center space-x-1">
-                            <i class="fa-solid fa-check"></i><span>Yes</span>
-                        </span>
-                        <span th:if="${scan.domainVerification == null or scan.domainVerification.domainAgeDays < 180}"
-                              class="ml-2 flex-shrink-0 px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 font-bold text-xs flex items-center space-x-1">
-                            <i class="fa-solid fa-xmark"></i><span>No — brand new site</span>
-                        </span>
-                    </div>
-                </div>
-            </div>
+        <div th:if="${scan.verdict == 'LIKELY_SCAM'}">
+            <ul class="ss-action-list">
+                <li><i class="fa-solid fa-ban ss-action-icon" style="color: var(--rose-400);"></i><span><strong style="color: #fecdd3;">Stop immediately.</strong> Do not transfer money via UPI, PhonePe, Google Pay or bank transfer — not even a "refundable deposit".</span></li>
+                <li><i class="fa-solid fa-id-card-clip ss-action-icon" style="color: var(--rose-400);"></i><span><strong style="color: #fecdd3;">Don't share documents.</strong> Refuse requests for Aadhaar, PAN, bank passbook or any OTP.</span></li>
+                <li><i class="fa-solid fa-magnifying-glass ss-action-icon"></i><span>Verify the company on the <a href="https://www.mca.gov.in" target="_blank" rel="noopener" style="color: var(--sky-400);">Ministry of Corporate Affairs portal</a> and check LinkedIn for real employee profiles.</span></li>
+                <li><i class="fa-solid fa-phone ss-action-icon"></i><span>Report it to the National Cyber Crime Helpline <strong>1930</strong> or <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" style="color: var(--sky-400);">cybercrime.gov.in</a>.</span></li>
+            </ul>
+        </div>
+        <div th:if="${scan.verdict == 'UNVERIFIED'}">
+            <ul class="ss-action-list">
+                <li><i class="fa-solid fa-video ss-action-icon" style="color: var(--amber-300);"></i><span>Ask for a live video interview on Google Meet, Zoom or Teams. Scammers usually avoid face-to-face calls.</span></li>
+                <li><i class="fa-solid fa-building ss-action-icon" style="color: var(--amber-300);"></i><span>Confirm the company is registered on <a href="https://www.mca.gov.in" target="_blank" rel="noopener" style="color: var(--sky-400);">mca.gov.in</a> — search the company name and CIN.</span></li>
+                <li><i class="fa-solid fa-hand ss-action-icon" style="color: var(--amber-300);"></i><span>Never pay any deposit, even if they say it's "refundable". This is the #1 scam tactic.</span></li>
+            </ul>
+        </div>
+        <div th:if="${scan.verdict == 'SAFE'}">
+            <ul class="ss-action-list">
+                <li><i class="fa-solid fa-circle-check ss-action-icon" style="color: var(--emerald-400);"></i><span>This looks legitimate. Still — read the offer terms carefully and confirm working hours and mentorship.</span></li>
+                <li><i class="fa-solid fa-hand ss-action-icon"></i><span>Even for real companies: <strong style="color: var(--text-100);">never pay any fee or deposit</strong> at any stage of hiring.</span></li>
+            </ul>
         </div>
 
-        <!-- ══════════════ RECOMMENDED STEPS ══════════════ -->
-        <div class="bg-gradient-to-br from-slate-950 to-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5">
-            <h3 class="text-lg font-bold text-white flex items-center space-x-2">
-                <i class="fa-solid fa-lightbulb text-emerald-400"></i>
-                <span>What You Should Do Next</span>
-            </h3>
-
-            <!-- SCAM advice -->
-            <div th:if="${scan.verdict == 'LIKELY_SCAM'}" class="space-y-3">
-                <div class="flex items-start space-x-3 p-3 rounded-xl bg-rose-950/30 border border-rose-500/20">
-                    <i class="fa-solid fa-ban text-rose-400 mt-0.5 flex-shrink-0"></i>
-                    <span class="text-sm text-slate-200"><strong class="text-rose-300">Stop immediately.</strong> Do not transfer any money via UPI, PhonePe, Google Pay, or bank transfer — not even a "refundable deposit".</span>
-                </div>
-                <div class="flex items-start space-x-3 p-3 rounded-xl bg-rose-950/30 border border-rose-500/20">
-                    <i class="fa-solid fa-id-card-clip text-rose-400 mt-0.5 flex-shrink-0"></i>
-                    <span class="text-sm text-slate-200"><strong class="text-rose-300">Don't share documents.</strong> Refuse requests for Aadhaar card, PAN card, bank passbook, or any OTP.</span>
-                </div>
-                <div class="flex items-start space-x-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
-                    <i class="fa-solid fa-magnifying-glass text-sky-400 mt-0.5 flex-shrink-0"></i>
-                    <span class="text-sm text-slate-200">Verify the company on the <a href="https://www.mca.gov.in" target="_blank" class="text-sky-400 underline">Ministry of Corporate Affairs portal (mca.gov.in)</a> and check LinkedIn for real employee profiles.</span>
-                </div>
-                <div class="flex items-start space-x-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
-                    <i class="fa-solid fa-phone text-emerald-400 mt-0.5 flex-shrink-0"></i>
-                    <span class="text-sm text-slate-200">Report this to the <strong>National Cyber Crime Helpline at <span class="text-rose-300 font-black">1930</span></strong> or <a href="https://cybercrime.gov.in" target="_blank" class="text-sky-400 underline">cybercrime.gov.in</a>.</span>
-                </div>
-            </div>
-
-            <!-- UNVERIFIED advice -->
-            <div th:if="${scan.verdict == 'UNVERIFIED'}" class="space-y-3">
-                <div class="flex items-start space-x-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
-                    <i class="fa-solid fa-video text-amber-400 mt-0.5 flex-shrink-0"></i>
-                    <span class="text-sm text-slate-200">Ask for a live video interview on Google Meet, Zoom, or Teams. Scammers usually avoid face-to-face calls.</span>
-                </div>
-                <div class="flex items-start space-x-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
-                    <i class="fa-solid fa-building text-amber-400 mt-0.5 flex-shrink-0"></i>
-                    <span class="text-sm text-slate-200">Confirm the company is registered on <a href="https://www.mca.gov.in" target="_blank" class="text-sky-400 underline">mca.gov.in</a>. Search the company name and CIN number.</span>
-                </div>
-                <div class="flex items-start space-x-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
-                    <i class="fa-solid fa-hand text-amber-400 mt-0.5 flex-shrink-0"></i>
-                    <span class="text-sm text-slate-200">Never pay any deposit, even if they say it's "refundable". This is the #1 scam tactic.</span>
-                </div>
-            </div>
-
-            <!-- SAFE advice -->
-            <div th:if="${scan.verdict == 'SAFE'}" class="space-y-3">
-                <div class="flex items-start space-x-3 p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/20">
-                    <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 flex-shrink-0"></i>
-                    <span class="text-sm text-slate-200">This looks like a legitimate opportunity. Still — always review the offer letter terms carefully, confirm working hours, and check if a proper employment contract is provided.</span>
-                </div>
-                <div class="flex items-start space-x-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
-                    <i class="fa-solid fa-hand text-slate-400 mt-0.5 flex-shrink-0"></i>
-                    <span class="text-sm text-slate-200">Even for legitimate companies: <strong class="text-white">never pay any fee or deposit</strong> at any stage of the hiring process. This should never be asked of you.</span>
-                </div>
-            </div>
-
-            <!-- CTA: Report this scam -->
-            <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div class="text-xs text-slate-400">
-                    <i class="fa-solid fa-users text-emerald-400 mr-1"></i>
-                    Encountered this scammer? Help warn other students by adding it to our shared scam database.
-                </div>
-                <a th:href="@{/community}" class="px-5 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs transition flex items-center space-x-2 whitespace-nowrap">
-                    <i class="fa-solid fa-flag"></i>
-                    <span>Report This Scam</span>
-                </a>
-            </div>
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <span style="font-size: 0.8rem; color: var(--text-500);"><i class="fa-solid fa-users" style="color: var(--teal-300);"></i> Met this scammer? Warn other students.</span>
+            <a th:href="@{/community}" class="ss-btn ss-btn--danger-ghost"><i class="fa-solid fa-flag"></i> Report this scam</a>
         </div>
+    </section>
 
-    </main>
+    <!-- LIMITATIONS -->
+    <section class="ss-panel" style="padding: 16px 24px;">
+        <p style="margin: 0; font-size: 0.78rem; color: var(--text-500);">
+            <i class="fa-solid fa-circle-info"></i>
+            Checks marked "Not checked" or "Source unavailable" could not be completed — treat them as unknown, not as proof either way.
+            A missing record never automatically means fraud, and a clean result is not a guarantee. The risk index above is an illustrative score, not a probability.
+        </p>
+    </section>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-800 bg-slate-950 py-8 text-center space-y-2">
-        <p class="text-xs text-slate-500">StudentShield — Free scam detection for Indian college students</p>
-        <p class="text-xs text-slate-600">Cyber Crime Helpline: <strong class="text-slate-400">1930</strong> &bull;
-            <a href="https://cybercrime.gov.in" target="_blank" class="text-sky-500 hover:underline">cybercrime.gov.in</a></p>
-    </footer>
+</main>
+
+<footer class="ss-footer">
+    StudentShield — free scam detection for Indian college students &nbsp;·&nbsp;
+    Cyber Crime Helpline: <strong style="color: var(--text-300);">1930</strong> &nbsp;·&nbsp;
+    <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>
+</footer>
 
 </body>
 </html>
