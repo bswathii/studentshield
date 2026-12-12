@@ -17,6 +17,19 @@ public class ScanResponse {
     private DomainIntelligenceDto domainIntelligence;
     private List<String> recommendedActions = new ArrayList<>();
     private List<SafetyChecklistItem> studentSafetyChecklist = new ArrayList<>();
+    private String safeBrowsingStatus;
+    private String safeBrowsingThreatType;
+    private String mxStatus;
+    private String rdapStatus;
+
+    public String getSafeBrowsingStatus() { return safeBrowsingStatus; }
+    public void setSafeBrowsingStatus(String v) { this.safeBrowsingStatus = v; }
+    public String getSafeBrowsingThreatType() { return safeBrowsingThreatType; }
+    public void setSafeBrowsingThreatType(String v) { this.safeBrowsingThreatType = v; }
+    public String getMxStatus() { return mxStatus; }
+    public void setMxStatus(String v) { this.mxStatus = v; }
+    public String getRdapStatus() { return rdapStatus; }
+    public void setRdapStatus(String v) { this.rdapStatus = v; }
 
     public ScanResponse() {
     }
@@ -216,6 +229,16 @@ public class ScanResponse {
         private boolean isLookalikeDomain;
         private boolean isFreeHostingOrSubdomain;
         private String targetBrand;
+        private String safeBrowsingStatus;
+        private String mxStatus;
+        private String rdapStatus;
+
+        public String getSafeBrowsingStatus() { return safeBrowsingStatus; }
+        public void setSafeBrowsingStatus(String v) { this.safeBrowsingStatus = v; }
+        public String getMxStatus() { return mxStatus; }
+        public void setMxStatus(String v) { this.mxStatus = v; }
+        public String getRdapStatus() { return rdapStatus; }
+        public void setRdapStatus(String v) { this.rdapStatus = v; }
 
         public DomainIntelligenceDto() {
         }
