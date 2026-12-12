@@ -1,5 +1,6 @@
 package com.studentshield.detection.payment;
 
+import com.studentshield.detection.rules.NegationDetector;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -83,7 +84,19 @@ public class PaymentAnalysisEngine {
             }
         }
 
-        boolean feeKeywordFound = FEE_KEYWORD_PATTERN.matcher(text).find();
+        // Fee keywords only count when NOT inside a negated/optional context,
+        // e.g. "no registration fee" or "optional certification fee" must not score.
+        Matcher feeMatcher = FEE_KEYWORD_PATTERN.matcher(text);
+        boolean feeKeywordFound = false;
+        while (feeMatcher.find()) {
+            if (!NegationDetector.isNegated(text, feeMatcher.start())
+                    && !NegationDetector.isOptionalContext(text, feeMatcher.start(), feeMatcher.end())) {
+                feeKeywordFound = true;
+                break;
+            }
+        }
+        // UPI/phone handles in a negated context ("never send money to any UPI id") don't count as a demand
+        upis.removeIf(upi -> NegationDetector.isNegated(text, text.toLowerCase().indexOf(upi)));
         boolean financialDemand = !upis.isEmpty() || !phones.isEmpty() || feeKeywordFound;
 
         double score = 0.0;
