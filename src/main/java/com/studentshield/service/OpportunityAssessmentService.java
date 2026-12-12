@@ -123,19 +123,13 @@ public class OpportunityAssessmentService {
         // Tier 1: ML Statistical Text Classification Score
         double sMl = mlClassifier.predictScamProbability(rawText);
 
+        // Tier 2: Explainable Heuristics Engine (R01 - R30)
+        RuleEvaluationResult ruleResult = ruleEngine.evaluate(rawText, recruiterEmail, opportunityUrl);
+        double sRule = ruleResult.ruleScore();
+
         // Tier 3: Domain Intelligence & Impersonation Analysis
         DomainCheckResult domainResult = domainService.verifyDomain(opportunityUrl, recruiterEmail);
         double sDomain = domainResult.domainRiskScore();
-
-        // Tier 2: Explainable Heuristics Engine (R01 - R30), fed with real domain-check results
-        com.studentshield.detection.rules.HeuristicRuleEngine.DomainSignals domainSignals =
-                new com.studentshield.detection.rules.HeuristicRuleEngine.DomainSignals(
-                        domainResult.rdapVerified() && domainResult.domainAgeDays() < 45,
-                        "NO_MX".equals(domainResult.mxStatus()),
-                        false,
-                        false);
-        RuleEvaluationResult ruleResult = ruleEngine.evaluate(rawText, recruiterEmail, opportunityUrl, domainSignals);
-        double sRule = ruleResult.ruleScore();
 
         // Tier 4: Payment & Extortion Demand Analysis
         PaymentAnalysisResult paymentResult = paymentEngine.analyze(rawText);
@@ -151,17 +145,10 @@ public class OpportunityAssessmentService {
             sFinal = Math.max(sRaw, 75.0);
         }
 
-        // Confirmed Safe Browsing threat match overrides everything: the URL is on
-        // Google's known-bad list. This must never be damped or downgraded.
-        boolean safeBrowsingMatch = "MATCH".equals(domainResult.safeBrowsingStatus());
-        if (safeBrowsingMatch) {
-            sFinal = 100.0;
-        }
-
         // 6.3 Credibility Dampener (Preventing False Positives)
         // If domain has valid MX, >= 2 years old (730 days), no typosquatting, and recruiter matches domain
         boolean matchesCorporate = isCorporateMatch(recruiterEmail, domainResult.domain());
-        boolean eligibleForDampener = !safeBrowsingMatch && domainResult.hasValidMx() &&
+        boolean eligibleForDampener = domainResult.hasValidMx() &&
                 domainResult.domainAgeDays() >= 730 &&
                 !domainResult.isLookalike() &&
                 matchesCorporate &&
@@ -169,12 +156,6 @@ public class OpportunityAssessmentService {
 
         if (eligibleForDampener) {
             sFinal = sFinal * 0.60;
-        }
-
-        // Unknown-domain-age and unverifiable inputs should never be scored 0 (looks "SAFE").
-        // MISSING evidence is uncertainty, not safety. If domain age unknown, bump to UNVERIFIED range.
-        if (domainResult.domainAgeDays() <= 0 && "OK".equals(domainResult.rdapStatus())) {
-            // RDAP says registration record exists but no date parsed — treat as unknown
         }
 
         sFinal = Math.min(100.0, Math.max(0.0, sFinal));
@@ -256,15 +237,7 @@ public class OpportunityAssessmentService {
         domainDto.setLookalikeDomain(domainResult.isLookalike());
         domainDto.setFreeHostingOrSubdomain(domainResult.isFreeHosting());
         domainDto.setTargetBrand(domainResult.targetBrand());
-        domainDto.setSafeBrowsingStatus(domainResult.safeBrowsingStatus());
-        domainDto.setMxStatus(domainResult.mxStatus());
-        domainDto.setRdapStatus(domainResult.rdapStatus());
         response.setDomainIntelligence(domainDto);
-
-        response.setSafeBrowsingStatus(domainResult.safeBrowsingStatus());
-        response.setSafeBrowsingThreatType(domainResult.safeBrowsingThreatType());
-        response.setMxStatus(domainResult.mxStatus());
-        response.setRdapStatus(domainResult.rdapStatus());
 
         response.setRecommendedActions(recommendations);
         response.setStudentSafetyChecklist(checklist);

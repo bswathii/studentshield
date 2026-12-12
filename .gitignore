@@ -36,4 +36,3 @@ tools/
 .m2/
 dataset/raw/*.csv
 *.log
-.env

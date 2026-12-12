@@ -36,10 +36,3 @@ studentshield:
   cache:
     ttl-hours: 24
     max-size: 5000
-  safe-browsing:
-    enabled: ${SAFE_BROWSING_ENABLED:true}
-    api-key: ${SAFE_BROWSING_API_KEY:}
-  gemini:
-    enabled: ${GEMINI_ENABLED:false}
-    api-key: ${GEMINI_API_KEY:}
-    model: ${GEMINI_MODEL:gemini-2.0-flash}
