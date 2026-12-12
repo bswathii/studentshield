@@ -7,7 +7,8 @@ spring:
   application:
     name: studentshield
   datasource:
-    url: jdbc:h2:mem:studentshield_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    # File-backed H2 so scans and evidence survive application restarts
+    url: jdbc:h2:file:./data/studentshield_db;DB_CLOSE_ON_EXIT=FALSE
     driver-class-name: org.h2.Driver
     username: sa
     password: 

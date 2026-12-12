@@ -31,6 +31,9 @@ build/
 ### VS Code ###
 .vscode/
 
+### Application data (H2 database files) ###
+data/
+
 ### Tools & Local Caches ###
 tools/
 .m2/
