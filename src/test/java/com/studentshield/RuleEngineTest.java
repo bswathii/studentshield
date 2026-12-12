@@ -69,6 +69,46 @@ class RuleEngineTest {
     }
 
     @Test
+    @DisplayName("Negation: 'No registration fee is required' must NOT trigger R01")
+    void testNegatedRegistrationFee() {
+        String text = "This is a legitimate internship. No registration fee is required, and we never charge candidates at any stage.";
+        RuleEvaluationResult result = ruleEngine.evaluate(text, null, null);
+
+        assertFalse(result.triggeredRules().stream().anyMatch(r -> r.getCode().equals("R01")));
+        assertFalse(result.hasCriticalRule());
+    }
+
+    @Test
+    @DisplayName("Optional context: 'Optional certification fee' must NOT trigger payment rules")
+    void testOptionalCertificationFee() {
+        String text = "On completing the internship, an optional certificate fee of Rs 499 applies if you wish to receive a printed certificate.";
+        RuleEvaluationResult result = ruleEngine.evaluate(text, null, null);
+
+        assertFalse(result.triggeredRules().stream().anyMatch(r -> r.getCode().equals("R01")));
+        assertFalse(result.hasCriticalRule());
+    }
+
+    @Test
+    @DisplayName("Domain signals: new-domain and missing-MX signals fire R17 and R18")
+    void testDomainSignalsFireDeadRules() {
+        String text = "We are hiring interns. Apply soon.";
+        var signals = new HeuristicRuleEngine.DomainSignals(true, true, false, false);
+        RuleEvaluationResult result = ruleEngine.evaluate(text, null, null, signals);
+
+        assertTrue(result.triggeredRules().stream().anyMatch(r -> r.getCode().equals("R17")));
+        assertTrue(result.triggeredRules().stream().anyMatch(r -> r.getCode().equals("R18")));
+    }
+
+    @Test
+    @DisplayName("Case and whitespace variation: rules still match mixed-case text")
+    void testCaseWhitespaceVariation() {
+        String text = "PAY  Registration  FEE of Rs 500 to confirm your seat.";
+        RuleEvaluationResult result = ruleEngine.evaluate(text, null, null);
+
+        assertTrue(result.triggeredRules().stream().anyMatch(r -> r.getCode().equals("R01")));
+    }
+
+    @Test
     @DisplayName("Clean Opportunity: Genuine job description triggers zero predatory rules")
     void testCleanGenuineJob() {
         String text = "We are hiring a Full-Stack Engineering Intern in Bengaluru. Selection process includes an online coding assessment and technical interview.";

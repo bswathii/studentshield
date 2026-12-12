@@ -9,6 +9,9 @@ import com.studentshield.model.dto.ScanResponse;
 import com.studentshield.repository.OpportunityScanRepository;
 import com.studentshield.service.OpportunityAssessmentService;
 import com.studentshield.verification.domain.DomainIntelligenceService;
+import com.studentshield.verification.domain.DnsLookupService;
+import com.studentshield.verification.domain.RdapService;
+import com.studentshield.verification.webrisk.SafeBrowsingService;
 import com.studentshield.verification.reputation.CorporateDomainRegistry;
 import com.studentshield.verification.reputation.DisposableEmailDetector;
 import org.junit.jupiter.api.BeforeEach;
@@ -85,7 +88,8 @@ class RiskAggregatorTest {
         HeuristicRuleEngine ruleEngine = new HeuristicRuleEngine();
         CorporateDomainRegistry corporateRegistry = new CorporateDomainRegistry();
         DisposableEmailDetector emailDetector = new DisposableEmailDetector();
-        DomainIntelligenceService domainService = new DomainIntelligenceService(corporateRegistry, emailDetector);
+        DomainIntelligenceService domainService = new DomainIntelligenceService(corporateRegistry, emailDetector,
+                new RdapService(), new DnsLookupService(), new SafeBrowsingService("", false));
         PaymentAnalysisEngine paymentEngine = new PaymentAnalysisEngine();
 
         scanRepository = new StubScanRepository();
@@ -130,7 +134,8 @@ class RiskAggregatorTest {
         OpportunityAssessmentService dampenerService = new OpportunityAssessmentService(
                 lowMl,
                 new HeuristicRuleEngine(),
-                new DomainIntelligenceService(new CorporateDomainRegistry(), new DisposableEmailDetector()),
+                new DomainIntelligenceService(new CorporateDomainRegistry(), new DisposableEmailDetector(),
+                        new RdapService(), new DnsLookupService(), new SafeBrowsingService("", false)),
                 new PaymentAnalysisEngine(),
                 scanRepository
         );

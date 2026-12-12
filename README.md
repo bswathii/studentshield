@@ -122,3 +122,47 @@ mvn spring-boot:run
 ```bash
 docker-compose up --build
 ```
+
+
+---
+
+## Verification integrations (current)
+
+| Check | Source | Status |
+| --- | --- | --- |
+| Malicious URL lookup | Google Safe Browsing v4 `threatMatches:find` | Implemented, cached 1h; enable with `SAFE_BROWSING_ENABLED=true` + `SAFE_BROWSING_API_KEY` |
+| Domain age | ICANN RDAP (Verisign / .in registry / rdap.org fallback) | Implemented, cached 24h |
+| MX records | Real DNS lookups (Google/Cloudflare resolvers) | Implemented, cached 6h |
+| Typosquatting / free hosting / disposable email | Existing local registry + heuristics | Preserved |
+| Contextual AI (Gemini) | Google Gemini | Config placeholders present; not yet wired to the scan pipeline |
+
+### Environment variables
+
+```
+SAFE_BROWSING_API_KEY=your-key
+SAFE_BROWSING_ENABLED=true
+GEMINI_API_KEY=optional
+GEMINI_ENABLED=false
+GEMINI_MODEL=gemini-2.0-flash
+```
+
+Keys are read only on the backend and never exposed to the browser.
+
+### Accuracy fixes in this release
+
+- Negation handling: "no registration fee is required" and "optional certificate
+  fee" no longer trigger fee-fraud rules or the payment engine.
+- Four rules that could never fire (new domain, missing MX, registrant mismatch,
+  redirect hijack) are now driven by real RDAP/DNS check results.
+- Domain age now comes from the actual RDAP registration record instead of a
+  hardcoded default; unknown age is shown as such rather than faked.
+- A confirmed Safe Browsing threat match forces the maximum risk verdict and can
+  never be reduced by the credibility dampener.
+- Missing evidence is treated as uncertainty, never as a positive fraud signal.
+
+### Build and test
+
+```
+mvn test          # run all 25 tests
+mvn spring-boot:run
+```

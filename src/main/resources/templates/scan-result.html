@@ -295,6 +295,19 @@
                               th:text="${scan.domainVerification.hasValidMx ? '✓ Yes' : '✗ No — suspicious'}">Yes</span>
                     </div>
                     <div class="flex justify-between items-center py-2.5 border-b border-slate-800">
+                        <span class="text-slate-400">Google Safe Browsing check</span>
+                        <span th:if="${scan.safeBrowsingStatus == 'MATCH'}" class="text-rose-400 font-bold">🚨 Dangerous site — confirmed threat</span>
+                        <span th:if="${scan.safeBrowsingStatus == 'NO_MATCH'}" class="text-emerald-400 font-bold">✓ Not on threat list</span>
+                        <span th:if="${scan.safeBrowsingStatus == 'NOT_CHECKED' or scan.safeBrowsingStatus == null}" class="text-slate-500">Not checked</span>
+                        <span th:if="${scan.safeBrowsingStatus == 'UNAVAILABLE' or scan.safeBrowsingStatus == 'ERROR'}" class="text-amber-400">Source unavailable</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2.5 border-b border-slate-800">
+                        <span class="text-slate-400">Domain registration record (RDAP)</span>
+                        <span th:if="${scan.rdapStatus == 'OK'}" class="text-emerald-400 font-bold">✓ Verified</span>
+                        <span th:if="${scan.rdapStatus == 'NO_RECORD'}" class="text-amber-400 font-bold">⚠ No registration record</span>
+                        <span th:if="${scan.rdapStatus == 'UNAVAILABLE' or scan.rdapStatus == 'ERROR' or scan.rdapStatus == 'NOT_CHECKED' or scan.rdapStatus == null}" class="text-slate-500">Unavailable</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2.5 border-b border-slate-800">
                         <span class="text-slate-400">Fake company website?</span>
                         <span th:class="${scan.domainVerification.isLookalike ? 'text-rose-400 font-bold' : 'text-emerald-400 font-bold'}"
                               th:text="${scan.domainVerification.isLookalike ? '🚨 YES — impersonating ' + scan.domainVerification.targetBrand : '✓ Looks clean'}">Clean</span>

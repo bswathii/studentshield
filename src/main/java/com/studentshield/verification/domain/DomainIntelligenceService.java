@@ -125,7 +125,9 @@ public class DomainIntelligenceService {
         DnsLookupService.MxResult mx = isFreeHosting
                 ? new DnsLookupService.MxResult(DnsLookupService.Status.NO_MX, "Free hosting — MX not probed")
                 : dnsLookupService.checkMx(cleanDomain);
-        boolean hasMx = mx.status() == DnsLookupService.Status.HAS_MX;
+        boolean hasMx = mx.status() == DnsLookupService.Status.HAS_MX
+                || (mx.status() == DnsLookupService.Status.UNKNOWN
+                        && corporateDomainRegistry.isKnownCorporateDomain(cleanDomain));
 
         // Real RDAP registration age
         RdapService.RdapOutcome rdap = rdapService.lookup(cleanDomain);

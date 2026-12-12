@@ -32,6 +32,16 @@ class PaymentAnalysisTest {
     }
 
     @Test
+    @DisplayName("Negation: 'No registration fee' and 'never charge' yield zero payment risk")
+    void testNegatedFeeIsNotDemand() {
+        String text = "Good news — no registration fee is required and we never charge candidates. UPI is only used to pay YOUR stipend.";
+        PaymentAnalysisResult result = paymentEngine.analyze(text);
+
+        assertFalse(result.financialDemandDetected());
+        assertEquals(0.0, result.paymentScore());
+    }
+
+    @Test
     @DisplayName("Clean Opportunity: Zero payment requests yield 0 payment risk score")
     void testCleanPayment() {
         String text = "This is a 6-month paid internship with stipend of INR 25,000 per month. No fees are ever charged.";
