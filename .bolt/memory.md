@@ -25,14 +25,16 @@
 - Real integrations: Safe Browsing v4 `threatMatches:find` (v4 over v5; 1-hour cache for quota), real DNS MX lookups, real RDAP domain-age via `DomainIntelligenceService`. Corporate domains still count as valid MX when DNS probing fails.
 - Safety-critical invariant: a confirmed Safe Browsing threat forces maximum-risk verdict no other factor can reduce.
 - New verification statuses (Safe Browsing, MX, domain age) are persisted with each scan so evidence remains visible on later result views.
-- Persistence verified: a scan saved before a full app stop/restart reopens with complete evidence.
+- Persistence verified: a scan saved before a full app stop/restart reopens with complete evidence; file-backed database is included in the container image.
 - Frontend confirmed working in a live browser session: both pages return 200, stylesheet serves, saved scan result renders correctly. No tests required for this verification.
 - API keys supplied by the user are wired via application config; never store key values in memory or code artifacts.
-- Environment quirks: Maven Central rate-limits (429) — use Google Cloud mirror for dependencies. No deployment in this environment; no public URL exists. Thymeleaf template JS string collisions required escaped characters — watch for this when editing templates.
+- Environment quirks: Maven Central rate-limits (429) — use Google Cloud mirror for dependencies. Thymeleaf template JS string collisions required escaped characters — watch for this when editing templates.
 - Caching on Safe Browsing and RDAP/DNS lookups to avoid repeat queries.
+- Deployment: platform auto-detects build type from files in repo root. A stray empty `package-lock.json` (with no `package.json`) caused the pipeline to build as Node.js and fail with ENOENT; removed it so deployment falls through to the project's Dockerfile (multi-stage Maven build, non-root user, respects platform port variable, runs on 8080). Keep the repo free of stray Node files.
+- Deployment was attempted after user push; retry pending after the stray lock file fix.
 
 ## Open questions & assumptions
 
 - Gemini contextual analysis: key configured but not wired into the scan pipeline; intended for ambiguous payment requests only — self-contained next step.
 - Community Reports and research pages need review/upgrade eventually.
-- No public deployment yet; publishing requires the Bolt Deploy/Publish option or external hosting. User has been informed.
+- Deployment success not yet confirmed; if the build step hits Maven Central 429s, a retry usually clears it.
