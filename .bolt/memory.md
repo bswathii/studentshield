@@ -28,13 +28,13 @@
 - Persistence verified: a scan saved before a full app stop/restart reopens with complete evidence; file-backed database is included in the container image.
 - Frontend confirmed working in a live browser session: both pages return 200, stylesheet serves, saved scan result renders correctly. No tests required for this verification.
 - API keys supplied by the user are wired via application config; never store key values in memory or code artifacts.
-- Environment quirks: Maven Central rate-limits (429) — use Google Cloud mirror for dependencies. Thymeleaf template JS string collisions required escaped characters — watch for this when editing templates.
+- Environment quirks: Maven Central rate-limits (429) — use Google Cloud mirror for dependencies locally; the Dockerfile does not yet use the mirror, so 429-style build failures mid-deploy may need the mirror added to the Docker build. Thymeleaf template JS string collisions required escaped characters — watch for this when editing templates.
 - Caching on Safe Browsing and RDAP/DNS lookups to avoid repeat queries.
-- Deployment: platform auto-detects build type from files in repo root. A stray empty `package-lock.json` (with no `package.json`) caused the pipeline to build as Node.js and fail with ENOENT; removed it so deployment falls through to the project's Dockerfile (multi-stage Maven build, non-root user, respects platform port variable, runs on 8080). Keep the repo free of stray Node files.
-- Deployment was attempted after user push; retry pending after the stray lock file fix.
+- Deployment: platform auto-detects build type from repo root. An empty `package-lock.json` (no `package.json`) causes Node.js detection and ENOENT failure. Recurrence observed: the deploy pipeline itself appears to regenerate the stray lock file during its build-detection probe, then trips over it. Local removal alone may not fix it; if the same npm error recurs on a clean repo, it is a platform-side detection issue (support escalation). Dockerfile: multi-stage Maven build, non-root user, respects platform port variable, runs on 8080. Keep the repo free of stray Node files.
+- Deployment still pending success; user advised to retry after another stray-lock removal.
 
 ## Open questions & assumptions
 
 - Gemini contextual analysis: key configured but not wired into the scan pipeline; intended for ambiguous payment requests only — self-contained next step.
 - Community Reports and research pages need review/upgrade eventually.
-- Deployment success not yet confirmed; if the build step hits Maven Central 429s, a retry usually clears it.
+- Deployment success not yet confirmed; if npm ENOENT recurs despite a clean repo, escalate to platform support as a build-detection bug.
