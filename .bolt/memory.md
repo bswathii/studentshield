@@ -26,13 +26,14 @@
 - Safety-critical invariant: a confirmed Safe Browsing threat forces maximum-risk verdict no other factor can reduce.
 - Verification statuses (Safe Browsing, MX, domain age) persisted with each scan; a scan saved before a full app restart reopens with complete evidence; file-backed database included in container image.
 - Frontend verified in live browser: both pages 200, stylesheet serves, saved scan renders.
-- API keys supplied by the user are wired via application config; never store key values in memory or code artifacts.
+- API keys supplied by the user are wired via application config / env vars; never store key values in memory or code artifacts.
 - Environment quirks: Maven Central 429 rate limits — use Google Cloud mirror locally; Dockerfile does not yet use the mirror. Thymeleaf template JS string collisions require escaped characters.
-- **Deployment resolution: Bolt hosting supports only JavaScript apps; Java/Docker deploys are not possible there.** The recurring npm ENOENT failure is the platform's Node build step failing on a project with no `package.json` — not a stray-file issue (earlier stray-lock theory disproved). Chosen path: deploy via the existing Dockerfile + Render service definition through a GitHub connection; alternatives were platform support or a JS rewrite (rejected — working Java app with tests).
-- Dockerfile: multi-stage Maven build, non-root user, respects platform port variable, runs on 8080.
+- **Deployment decision: deploy outside Bolt via the existing Dockerfile + Render service definition from GitHub.** Bolt hosting only supports JavaScript apps, so Java/Docker deploys there are impossible (the recurring npm ENOENT failure is Bolt's Node build step hitting a project with no `package.json`, not a stray-file issue).
+- Deployment status: the Bolt↔GitHub connection is **read-only** — every write attempt (create repo, delete stray lock file) is refused. Workspace verified byte-for-byte against GitHub `bswathii/studentshield` `main` via local git blob hashes: all project files already match; the stray `package-lock.json` exists only on remote. User given manual steps for Render Blueprint deploy (New → Blueprint → repo → set `SAFE_BROWSING_API_KEY` / `GEMINI_API_KEY` env vars → Apply). Stray lock file is harmless for Render (Docker build), optional GitHub trash-icon deletion by user.
+- Dockerfile: multi-stage Maven build, non-root user, respects platform port variable, runs on 8080. Registry rate limits can fail first Render build; a manual redeploy retry usually clears it.
 
 ## Open questions & assumptions
 
 - Gemini contextual analysis: key configured but not wired into the scan pipeline; intended for ambiguous payment requests only — self-contained next step.
 - Community Reports and research pages need review/upgrade eventually.
-- External deployment (GitHub → Render via Dockerfile) not yet confirmed working; user may need help with the connection/setup.
+- External deployment not yet executed by the user; awaiting Render build result / public URL. If the live site misbehaves, user was asked to share the Render build log.
