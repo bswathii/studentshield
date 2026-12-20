@@ -16,7 +16,11 @@ WORKDIR /app
 COPY --from=build /build/target/studentshield-1.0.0-SNAPSHOT.jar /app/studentshield.jar
 
 # Configure non-root user for security
-RUN addgroup -S studentshield && adduser -S studentshield -G studentshield
+RUN addgroup -S studentshield && \
+    adduser -S studentshield -G studentshield && \
+    mkdir -p /app/data && \
+    chown -R studentshield:studentshield /app
+
 USER studentshield
 
 EXPOSE 8080
